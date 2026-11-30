@@ -94,7 +94,13 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix="double-cover-real-") as name:
         tmp = Path(name)
-        env = {**os.environ, "LEAN_PATH": os.pathsep.join([name, *deps]), "LEAN_NUM_THREADS": "1"}
+        # leanchecker calls lean by name from outside the project directory.
+        env = {
+            **os.environ,
+            "PATH": os.pathsep.join([str(Path(lean).parent), os.environ["PATH"]]),
+            "LEAN_PATH": os.pathsep.join([name, *deps]),
+            "LEAN_NUM_THREADS": "1",
+        }
         for module in MODULES:
             src = ROOT / (module + ".lean")
             if re.search(r"\b(?:sorry|admit|axiom|native_decide)\b", src.read_text()):
