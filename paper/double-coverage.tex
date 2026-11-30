@@ -46,7 +46,7 @@ R(P,w)=\min_{1\le j\le n}\mu\!\left\{y\in\mathbb T:\sum_{i\ne j}\Ind_{I_i}(y)\ge
 \end{equation}
 同一删除编号作用于整个圆周。若观测对象出现的相位均匀，式 \eqref{obj} 就是一次预先指定的失效之后，至少两次观测命中的保底概率。圆弧平移 $\delta$ 时，其对称差长度至多为 $2|\delta|$，故固定 $w$ 时目标关于布局连续，紧致性保证最大值存在。
 \subh{例 1} 取 $n=7,\ w=1/10$。以 $1/30$ 为单位，在 $0,0,2,3,4,6,6$ 处起弧。前九格均为双盖，每条弧至少有一格还获第三次覆盖。一次删除最多损失两格，某些删除恰好损失两格，所以 $R=7/30$；此时等距布局的得分为零。定理 1 将说明 $7/30$ 已最优。
-\begin{center}\includegraphics[width=.85\linewidth]{figures/staggered-rows.pdf}\end{center}
+\begin{center}\includegraphics[width=.85\linewidth]{figures/staggered-rows.png}\end{center}
 \noindent{\small\textbf{图 1}\quad 七条弧分属两列 $A,B$，每条长三格；$B$ 的四条弧交错绘在两条水平线上以显出重叠。底行 $T$ 标记三盖的三格。只画出有覆盖的部分。}
 
 \newpage
@@ -84,7 +84,7 @@ $3/n\le w\le1$ & $1$ & 等距 $U$\\\bottomrule
 \]
 首段可使四条弧重合，后两段可取等距。另有 $V_3(w)=w$，三弧重合即可；$V_1(w)=V_2(w)=0$。
 \subh{七弧的切换} $n=7$ 时前两条直线 $7w/3$ 与 $5(w-1/7)$ 在 $w=15/56$ 相交，共同给出 $5/8$。此后等距布局最优，到 $w=3/7$ 时任意一次失效后全圆仍有双重覆盖。
-\begin{center}\includegraphics[width=.84\linewidth]{figures/seven-value.pdf}\end{center}
+\begin{center}\includegraphics[width=.84\linewidth]{figures/seven-value.png}\end{center}
 \noindent{\small\textbf{图 2}\quad $V_7(w)$ 的三个折点。纵轴为删后双覆盖比例；最右水平段延伸至 $w=1$。}
 
 \newpage
@@ -348,7 +348,7 @@ $3/4<w\le1$ & 每个 $g_i\ge1-w$；$w=1$ 时自动成立。\\\bottomrule
 
 若进一步指定 $S$ 的准确值，则在 $w\le S\le4w$ 上，上述最优见证恰好用满 $S$。在 $4w\le S\le5w$ 上最大保证为 $(17w-S)/4$；在 $S\ge5w$ 上为 $3w$。图 4 比较了两种约束。
 \begin{center}
-\includegraphics[width=.76\linewidth]{figures/nine-span.pdf}\\[-1pt]
+\includegraphics[width=.76\linewidth]{figures/nine-span.png}\\[-1pt]
 {\footnotesize 图 4\quad 横轴分别取 $u=L/w$（实线）或 $u=S/w$（虚线）。两条曲线在 $1\le u\le4$ 重合。}
 \end{center}
 

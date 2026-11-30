@@ -44,7 +44,7 @@ R(P,w)=\min_{1\le j\le n}\mu\!\left\{y\in\mathbb T:\sum_{i\ne j}\Ind_{I_i}(y)\ge
 \end{equation}
 The same label is deleted over the entire circle. If an event occurs at a uniformly distributed phase, \eqref{obj} gives the guaranteed probability of observing it at least twice after any one failure specified in advance. Translating an arc by $\delta$ changes it by a symmetric difference of length at most $2|\delta|$. Thus, for fixed $w$, the objective is continuous in the layout and attains its maximum by compactness.
 \subh{Example 1} Take $n=7,\ w=1/10$. In units of $1/30$, place the starts at $0,0,2,3,4,6,6$. Each of the first nine cells has at least two coverings, and each arc contains at least one cell with a third covering. A deletion costs at most two cells, and some deletions cost exactly two. Hence $R=7/30$, whereas the equally spaced layout scores zero. Theorem 1 shows that $7/30$ is optimal.
-\begin{center}\includegraphics[width=.85\linewidth]{figures/staggered-rows.pdf}\end{center}
+\begin{center}\includegraphics[width=.85\linewidth]{figures/staggered-rows.png}\end{center}
 \noindent{\small\textbf{Figure 1}\quad The seven arcs form two rows $A,B$, and each arc is three cells long. The four arcs in $B$ are drawn alternately on two lines to show their overlaps. The bottom row $T$ marks the three cells covered three times. Only the covered part of the circle is shown.}
 
 \newpage
@@ -82,7 +82,7 @@ Adjacent formulas agree at their common endpoint. For $n=5$, $u=2/5$ and the sec
 \]
 Four coincident arcs attain the first branch, and equally spaced starts attain the other two. For $n=3$, three coincident arcs give $V_3(w)=w$. Finally, $V_1(w)=V_2(w)=0$.
 \subh{The transition for seven arcs} For $n=7$, the first two lines $7w/3$ and $5(w-1/7)$ meet at $w=15/56$ with common value $5/8$. From that width onward, the equally spaced layout is optimal. At $w=3/7$ it covers the whole circle at least twice after any one failure.
-\begin{center}\includegraphics[width=.84\linewidth]{figures/seven-value.pdf}\end{center}
+\begin{center}\includegraphics[width=.84\linewidth]{figures/seven-value.png}\end{center}
 \noindent{\small\textbf{Figure 2}\quad The three breakpoints of $V_7(w)$. The vertical axis gives the fraction of the circle still covered at least twice after the worst deletion. The rightmost horizontal segment extends to $w=1$.}
 
 \newpage
@@ -345,7 +345,7 @@ For $L\le3w$, three triples of coincident starts attain the first term. For $3w\
 
 If the span is prescribed exactly, the preceding constructions use the full span $S$ for $w\le S\le4w$. The maximum is $(17w-S)/4$ for $4w\le S\le5w$, and $3w$ for $S\ge5w$.
 \begin{center}
-\includegraphics[width=.76\linewidth]{figures/nine-span.pdf}\\[-1pt]
+\includegraphics[width=.76\linewidth]{figures/nine-span.png}\\[-1pt]
 {\footnotesize Figure 4\quad The horizontal coordinate is $u=L/w$ for the solid curve and $u=S/w$ for the dashed curve. They coincide for $1\le u\le4$.}
 \end{center}
 
