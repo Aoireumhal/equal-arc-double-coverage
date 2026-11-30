@@ -6,7 +6,9 @@
 
 Place $`n`$ arcs, each of length $`w`$, on a circle of circumference one. Their starts can be arbitrary real numbers and may coincide. Once the arcs are in place, an adversary removes one whole arc. The score is the length still covered by at least two surviving arcs. Which placement gives the largest score under the worst possible deletion?
 
-The paper gives the exact optimum for every $`n\ge1`$ and $`0\le w\le1`$. It also classifies all optimal layouts at every width, including the transition points, for every positive even $`n`$ and every odd $`n\ge5`$. [Main Lean theorem](lean/AllWindows.lean#L90) · [Kernel replay log](verification/lean-replay.txt)
+The paper gives the exact optimum for every $`n\ge1`$ and $`0\le w\le1`$. It also classifies all optimal layouts at every width, including the transition points, for every positive even $`n`$ and every odd $`n\ge5`$.
+
+[Read the full proof](paper/proof.en.md) · <sub>[中文完整证明](paper/proof.zh-CN.md)</sub> · [Main Lean theorem](lean/AllWindows.lean#L90) · [Kernel replay log](verification/lean-replay.txt)
 
 **AI contribution.** OpenAI’s Codex carried out most of the work on this repository, including developing the proofs, formalizing them in Lean, writing the verification scripts, and drafting both language editions. The project initiator chose the research direction and proposed further cases to investigate.
 
@@ -26,7 +28,7 @@ All nine cells are covered at least twice. Every arc contains at least one tripl
 
 **Why is $`7/30`$ the upper bound?** For any layout, let $`D`$ and $`T`$ be the lengths covered at least twice and at least three times, respectively. Deleting arc $`i`$ loses exactly the length $`L_i`$ of its portion covered exactly twice. The worst deletion therefore leaves $`R=D-\max_i L_i`$. Every point covered exactly twice contributes to two deletion losses, so $`\sum_i L_i=2(D-T)`$.
 
-Here the seven arcs have total length $`7w=7/10<1`$, so every layout leaves a gap. Cut there and number the arcs 1 through 7 in order of their starts. Since their lengths are equal, the two arcs covering any point of depth two have consecutive labels. Exactly one label is even, so the losses for arcs 2, 4 and 6 sum to $`D-T`$. One of them loses at least $`(D-T)/3`$, giving $`3R\le 2D+T\le 7w`$. The last inequality counts two layers on the doubly covered region and a third wherever present. Dividing by three gives $`R\le 7/30`$. [Proof for odd numbers of arcs](paper/double-coverage-en.tex#L113) · [Loss identities in Lean](lean/RealLoss.lean#L56)
+Here the seven arcs have total length $`7w=7/10<1`$, so every layout leaves a gap. Cut there and number the arcs 1 through 7 in order of their starts. Since their lengths are equal, the two arcs covering any point of depth two have consecutive labels. Exactly one label is even, so the losses for arcs 2, 4 and 6 sum to $`D-T`$. One of them loses at least $`(D-T)/3`$, giving $`3R\le 2D+T\le 7w`$. The last inequality counts two layers on the doubly covered region and a third wherever present. Dividing by three gives $`R\le 7/30`$. [Proof for odd numbers of arcs](paper/proof.en.md#sec-4) · [Loss identities in Lean](lean/RealLoss.lean#L56)
 
 <a name="全部窗宽的最优值"></a>
 
@@ -66,7 +68,7 @@ For the smallest sizes, $`V_1=V_2=0`$ and $`V_3(w)=w`$. For four arcs the values
 - Morales-Ponce already split sorted equal intervals into odd and even groups. After cutting the circle at a gap and numbering the intervals in order of their starts, each point covered exactly twice belongs to just one even-indexed interval. Counting deletion losses gives the sharp bound and uniqueness for odd $`n`$ at short widths. [Morales-Ponce, proof of Lemma 8](https://arxiv.org/pdf/1910.01250#page=8)
 - The fault-tolerant patrolling result of Czyzowicz et al. yields the full-coverage threshold $`3/n`$ for $`n\ge3`$. Triple coverage everywhere before a deletion guarantees double coverage afterwards. The present paper also determines the length that survives below that threshold and classifies the layouts that attain it. [Czyzowicz et al. (2017), Corollary 1](https://people.scs.carleton.ca/~kranakis/Papers/fp-appendix.pdf#page=8)
 
-As of 30 November 2026, the papers and public code examined had yielded no direct precedent for the piecewise partial-coverage formula together with its full equality classification. The search notes list the related models, sources and reproducible GitHub queries. [Prior-work notes (Chinese)](notes/prior-work.md) · [Paper source, Section 3](paper/double-coverage-en.tex#L89)
+As of 30 November 2026, the papers and public code examined had yielded no direct precedent for the piecewise partial-coverage formula together with its full equality classification. The search notes list the related models, sources and reproducible GitHub queries. [Prior-work notes (Chinese)](notes/prior-work.md) · [Section 3](paper/proof.en.md#sec-3)
 
 <a name="运行-lean"></a>
 
@@ -93,9 +95,9 @@ On every push and pull request, GitHub Actions type-checks both standalone proof
 
 | What to check | Where to look |
 | --- | --- |
-| Arbitrary real starts, sharp upper bounds and attaining layouts | [Paper source, Sections 2–5](paper/double-coverage-en.tex#L51) · [All-width theorem](lean/AllWindows.lean#L90) |
+| Arbitrary real starts, sharp upper bounds and attaining layouts | [Sections 2–5](paper/proof.en.md#sec-2) · [All-width theorem](lean/AllWindows.lean#L90) |
 | All equality cases | [Odd](lean/AllOptimalLayouts.lean#L181) · [Even](lean/EvenOptimalLayouts.lean#L65) |
-| Maximum on a line segment of given length for $`n=9,15,21,\ldots`$ | [Paper source, Section 13](paper/double-coverage-en.tex#L357) · [Capacity theorem](lean/TripleRowsInterpolation.lean#L194) |
+| Maximum on a line segment of given length for $`n=9,15,21,\ldots`$ | [Section 13](paper/proof.en.md#sec-13) · [Capacity theorem](lean/TripleRowsInterpolation.lean#L194) |
 | Independent grid checks and counterexample searches over real inputs | [Running Python and Z3](code/README.md#english) · [Even grids](verification/even-grid.txt) · [Nine-arc gaps](verification/nine-gap.txt) · [Odd equality cases](verification/odd-equality.txt) |
 
 For nine arcs on a segment of length $`L`$, with $`w\gt 0`$ and $`3w\le L\le4w`$, Lean proves the optimum $`(L+9w)/4`$. A separate Z3 check verifies that the maximizing coordinates in Eq. (5) are unique once the starts are sorted and the first is translated to zero. [Segment maximum](lean/TripleRowsInterpolation.lean#L194) · [Nine-arc computation](code/check_nine_gap.py)

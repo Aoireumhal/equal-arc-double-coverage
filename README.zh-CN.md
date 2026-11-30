@@ -8,7 +8,7 @@
 
 本文给出每个 $`n\ge 1`$、每个 $`0\le w\le 1`$ 的精确最优值，并刻画所有正偶数 $`n`$ 和奇数 $`n\ge5`$ 在各个窗宽及临界点的全部最优布局。
 
-[Lean 主定理](lean/AllWindows.lean#L90) · [核验日志](verification/lean-replay.txt)
+[阅读完整证明](paper/proof.zh-CN.md) · [Lean 主定理](lean/AllWindows.lean#L90) · [核验日志](verification/lean-replay.txt)
 
 ## 七条弧为什么要错开放
 
@@ -20,7 +20,7 @@
 
 **为什么上界也是 $`7/30`$？** 对任意布局，记 $`D`$、$`T`$ 分别为至少被覆盖两次、三次的总长度。删去第 $`i`$ 条弧时，损失恰好是该弧上原本只被覆盖两次的那部分长度，记为 $`L_i`$。因此最坏删除后仍有 $`R=D-\max_i L_i`$ 的双重覆盖。每个恰被覆盖两次的点计入两条弧的删除损失，故 $`\sum_i L_i=2(D-T)`$。
 
-七条弧的总长度为 $`7w=7/10<1`$，怎样摆放都留有空隙。在空隙处剪开圆，按起点顺序给各弧编号 1 至 7。由于弧长相等，恰被覆盖两次的点所在的两条弧编号连续，其中恰有一个偶数。因此第 2、4、6 条弧的删除损失之和为 $`D-T`$，其中至少有一条，删去时损失不小于 $`(D-T)/3`$。于是 $`3R\le 2D+T\le 7w`$，其中后一不等式把双盖区计两层、有第三层之处再计一层，总量至多是七条弧的总长。除以三便得到 $`R\le 7/30`$。[奇数条弧的一般证明](paper/double-coverage.tex#L115) · [删除损失恒等式的 Lean 证明](lean/RealLoss.lean#L56)
+七条弧的总长度为 $`7w=7/10<1`$，怎样摆放都留有空隙。在空隙处剪开圆，按起点顺序给各弧编号 1 至 7。由于弧长相等，恰被覆盖两次的点所在的两条弧编号连续，其中恰有一个偶数。因此第 2、4、6 条弧的删除损失之和为 $`D-T`$，其中至少有一条，删去时损失不小于 $`(D-T)/3`$。于是 $`3R\le 2D+T\le 7w`$，其中后一不等式把双盖区计两层、有第三层之处再计一层，总量至多是七条弧的总长。除以三便得到 $`R\le 7/30`$。[奇数条弧的一般证明](paper/proof.zh-CN.md#sec-4) · [删除损失恒等式的 Lean 证明](lean/RealLoss.lean#L56)
 
 ## 全部窗宽的最优值
 
@@ -75,9 +75,9 @@ PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations 
 
 | 要检查的内容 | 入口 |
 | --- | --- |
-| 任意实数起点的最优值、上界与取等构造 | [论文源码，第 2–5 节](paper/double-coverage.tex#L53) · [全窗宽定理](lean/AllWindows.lean#L90) |
+| 任意实数起点的最优值、上界与取等构造 | [第 2–5 节](paper/proof.zh-CN.md#sec-2) · [全窗宽定理](lean/AllWindows.lean#L90) |
 | 奇偶布局的全部取等条件 | [奇数](lean/AllOptimalLayouts.lean#L181) · [偶数](lean/EvenOptimalLayouts.lean#L65) |
-| 当 $`n=9,15,21,\ldots`$ 时，在给定长度的线段中能达到的最大值 | [论文源码，第 13 节](paper/double-coverage.tex#L358) · [容量定理](lean/TripleRowsInterpolation.lean#L194) |
+| 当 $`n=9,15,21,\ldots`$ 时，在给定长度的线段中能达到的最大值 | [第 13 节](paper/proof.zh-CN.md#sec-13) · [容量定理](lean/TripleRowsInterpolation.lean#L194) |
 | 网格穷举与连续反例搜索 | [Python 与 Z3 运行说明](code/README.md#中文) · [偶数网格](verification/even-grid.txt) · [九弧空隙](verification/nine-gap.txt) · [奇数等号](verification/odd-equality.txt) |
 
 对九条弧，若允许使用的线段长度 $`L`$ 满足 $`3w\le L\le4w`$ 且 $`w\gt 0`$，Lean 证明了最大值为 $`(L+9w)/4`$。把起点排序并将第一个平移到零后，最优坐标的唯一性由 Z3 单独核验，坐标见论文式（5）。[线段上的最大值](lean/TripleRowsInterpolation.lean#L194) · [九弧计算脚本](code/check_nine_gap.py)
