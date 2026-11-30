@@ -1,0 +1,12 @@
+name = "doublecover"
+version = "0.1.0"
+defaultTargets = ["DoubleCover"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DoubleCover"
+roots = ["NineExactSpan", "EndpointInterpolation", "TripleRowsInterpolation", "NineGapValue", "NineGapFixed", "NineGapSupport", "NineGapUpper", "NineGapWitness", "EvenOptimalLayouts", "EvenFour", "EvenMany", "SixCovered", "SixGapFamilies", "EvenPairs", "EvenShort", "EvenNoSingle", "EvenMiddle", "GapCap", "EvenObjective", "AllOptimalLayouts", "OrderedLayouts", "EqualityBranches", "EqualityBands", "ExamplesWide", "EqualityDepthSpacing", "EqualityDepth", "EqualityPairs", "EqualityGaps", "EqualityFull", "DoubleCover", "CircleBranch", "RealScore", "CoverageValue", "AllWindows", "RealUniform", "RealAllBounds", "RealSimpleRows", "RealLineModel", "RealCircle", "RealNoGap", "RealRows", "RealShortBound", "RealRigidity", "RealSpacing", "RealLoss", "DoubleHits", "TwoRows"]
