@@ -88,7 +88,9 @@ The script compiles 45 continuous-geometry proof modules in an empty temporary d
 PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations audited.
 ```
 
-Once the dependencies are available, rerun `python3 -B replay_real.py` from the same directory. For an ordinary build of all 47 Lean modules, run `lake build`.
+Once the dependencies are available, rerun `python3 -B replay_real.py` from the same directory. An ordinary `lake build` compiles all 47 project modules, including two standalone proofs that import only `Std`. One derives coverage and deletion-loss bounds from finitely many cells of rational length. The other identifies exactly which cells of the staggered two-row construction retain double coverage after each deletion on an integer grid. The 45 modules in the independent replay prove the real-arc results without using either standalone file. [Rational cell bounds](lean/DoubleHits.lean) · [Two-row grid proof](lean/TwoRows.lean)
+
+On every push and pull request, GitHub Actions type-checks both standalone proofs and runs the 45-module replay and 57-declaration audit. [View CI runs](https://github.com/Aoireumhal/equal-arc-double-coverage/actions/workflows/lean-replay.yml)
 
 | What to check | Where to look |
 | --- | --- |
@@ -100,3 +102,9 @@ Once the dependencies are available, rerun `python3 -B replay_real.py` from the 
 For nine arcs on a segment of length $`L`$, with $`w\gt 0`$ and $`3w\le L\le4w`$, Lean proves the optimum $`(L+9w)/4`$. A separate Z3 check verifies that the maximizing coordinates in Eq. (5) are unique once the starts are sorted and the first is translated to zero. [Segment maximum](lean/TripleRowsInterpolation.lean#L194) · [Nine-arc computation](code/check_nine_gap.py)
 
 From `paper/`, run `tectonic double-coverage-en.tex` to compile the English paper or `tectonic double-coverage.tex` for the Chinese edition. The Chinese edition uses Songti SC and Hiragino Sans GB, with Noto Serif CJK SC and Noto Sans CJK SC as alternatives.
+
+## License
+
+The Lean proofs, scripts and build configuration use [Apache 2.0](LICENSES/Apache-2.0.txt). Both papers, their original figures and the documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). [Attribution and scope](LICENSE)
+
+<sub>Lean 证明及脚本采用 Apache 2.0，论文、原创插图和说明文字采用 CC BY 4.0。</sub>

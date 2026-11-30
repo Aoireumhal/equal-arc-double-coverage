@@ -70,7 +70,9 @@ python3 -B replay_real.py --fetch
 PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations audited.
 ```
 
-依赖就绪后，在同一目录运行 `python3 -B replay_real.py` 即可再次重放。若要常规构建全部 47 个 Lean 模块，运行 `lake build`。纸笔证明、形式化与计算核对可分别从以下位置进入。
+依赖就绪后，在同一目录运行 `python3 -B replay_real.py` 即可再次重放。常规命令 `lake build` 编译全部 47 个项目模块，其中两份独立证明都只导入 `Std`。一份从有限个小段的有理长度及覆盖标签，推出覆盖量与删除损失的不等式。另一份在整数网格上逐格判定，错位双列删去任一条弧后，哪些小格仍被覆盖至少两次。独立重放的 45 个模块证明实数圆弧的结果，不依赖这两份文件。[有理分段的界](lean/DoubleHits.lean) · [双列的网格证明](lean/TwoRows.lean)
+
+每次推送或提交拉取请求时，GitHub Actions 都会单独检查这两份证明，再重放上述 45 个模块并核查 57 项声明。[查看 CI 运行记录](https://github.com/Aoireumhal/equal-arc-double-coverage/actions/workflows/lean-replay.yml)
 
 | 要检查的内容 | 入口 |
 | --- | --- |
@@ -82,3 +84,7 @@ PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations 
 对九条弧，若允许使用的线段长度 $`L`$ 满足 $`3w\le L\le4w`$ 且 $`w\gt 0`$，Lean 证明了最大值为 $`(L+9w)/4`$。把起点排序并将第一个平移到零后，最优坐标的唯一性由 Z3 单独核验，坐标见论文式（5）。[线段上的最大值](lean/TripleRowsInterpolation.lean#L194) · [九弧计算脚本](code/check_nine_gap.py)
 
 在 `paper/` 目录中运行 `tectonic double-coverage.tex` 可重新编译中文论文，运行 `tectonic double-coverage-en.tex` 可重新编译英文论文。中文排版需安装宋体和黑体，或 Noto Serif CJK SC 与 Noto Sans CJK SC。
+
+## 许可证
+
+Lean 证明、脚本和构建配置采用 [Apache 2.0](LICENSES/Apache-2.0.txt)。中英文论文、原创插图和说明文字采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。[署名方式和适用范围](LICENSE)
