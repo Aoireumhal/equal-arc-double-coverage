@@ -1,8 +1,8 @@
-# Optimal double coverage of a circle after one arc fails
+# Optimal Double Coverage of a Circle by Equal-Length Arcs Under One Adversarial Deletion
 
 <a name="english"></a><a name="中文"></a>
 
-<sub>单次失效下等长圆弧的最优双重覆盖 · [阅读完整中文版](README.zh-CN.md)</sub>
+<sub>等长圆弧在最坏单次删除下的最优双重覆盖 · [阅读完整中文版](README.zh-CN.md)</sub>
 
 Place $`n`$ arcs, each of length $`w`$, on a circle of circumference one. Their starts can be arbitrary real numbers and may coincide. Once the arcs are in place, an adversary removes one whole arc. The score is the length still covered by at least two surviving arcs. Which placement gives the largest score under the worst possible deletion?
 
