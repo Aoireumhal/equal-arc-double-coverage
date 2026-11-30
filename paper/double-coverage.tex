@@ -28,7 +28,7 @@ pdflang={zh-CN},pdftitle={等长圆弧在最坏单次删除下的最优双重覆
 \newcommand{\bibitemx}[2]{\par\noindent\hangindent=2em\hypertarget{bib#1}{[#1]}\enspace #2}
 \begin{document}
 \thispagestyle{opening}
-\noindent{\small\sffamily\color{accent}极值组合几何\qquad 论文草稿\qquad 2026 年 11 月 30 日}\par
+\noindent{\small\sffamily\color{accent}极值组合几何\qquad 论文草稿\qquad 2026 年 11 月 30 日\qquad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
 \vspace{9pt}
 \noindent{\sffamily\bfseries\fontsize{22}{28}\selectfont 等长圆弧在最坏单次删除下的最优双重覆盖}\par
 \vspace{3pt}
@@ -363,7 +363,7 @@ $3/4<w\le1$ & 每个 $g_i\ge1-w$；$w=1$ 时自动成立。\\\bottomrule
 \]
 三个分支分别由 $L\le kw$、$kw\le L\le mw$、$L\ge mw$ 给出。对所有奇数 $n=2m+1,\ m\ge3$，式 \eqref{cut} 已给出此式的上界；下列取等构造使用 $3\mid n$。例如十五弧取 $w=1/6$，留有正空隙时的上确界为 $13/14$。
 
-\subh{插值引理} 设两组带标签等长区间的所有起点与终点具有某个共同的弱排序。把对应起点取坐标插值 $x_i(z)=(1-z)a_i+zb_i$，其中 $0\le z\le1$。终点随之作同样插值，原排序始终成立。删去任一指定标签，长度非零的相邻端点段是否有至少两个幸存标签，只取决于排在其两侧的起止事件。对取等端点采用共同的次序细化，夹出的零长度段对积分没有贡献。故每种删除的长度均等于两端删后长度的同一加权平均。对全部删除编号取最小值，所得保证长度至少是两端保证长度的加权平均。
+\subh{插值引理} Klee \refn{9}{} 考察给定区间的并长。将全部端点排序，并长等于有覆盖的相邻端点段的长度之和。此处固定删去标签 $j$，只计仍有至少两个标签覆盖的段。设两组带标签等长区间的所有起点与终点具有某个共同的弱排序。把对应起点取坐标插值 $x_i(z)=(1-z)a_i+zb_i$，其中 $0\le z\le1$。终点随之作同样插值，原排序始终成立。删去任一指定标签，长度非零的相邻端点段是否有至少两个幸存标签，只取决于排在其两侧的起止事件。对取等端点采用共同的次序细化，夹出的零长度段对积分没有贡献。故每种删除的长度均等于两端删后长度的同一加权平均。对全部删除编号取最小值，所得保证长度至少是两端保证长度的加权平均。
 
 \subh{取等构造} 若 $L\le kw$，取 $k$ 组三重起点，在 $[0,L-w]$ 等距排开。相邻两组相距至多 $w$，任删之后整段仍有双盖。若 $L\ge mw$，第 5 节长为 $mw$ 的错位双列已达第三项。中段的两个端点用以下模板：
 \[
@@ -372,7 +372,7 @@ $3/4<w\le1$ & 每个 $g_i\ge1-w$；$w=1$ 时自动成立。\\\bottomrule
 \]
 在每套模板中，对存在的下标分别有 $x_{i+2}\le x_i+w$ 和 $x_i+w\le x_{i+3}$。对 $a_i$ 由整除直接得到；对 $b_i$ 分奇偶代入即可。由于起点和终点各自有序，这两条不等式确定一套共同的端点弱排序。设 $kw\le L\le mw$、$w>0$，插值系数取 $z=(L-kw)/(mw-kw)$，实际跨度就等于 $L$。将两端的保证长度 $kw$ 和 $(m-1+1/m)w$ 插值，化简得到 $((m-3)L+nw)/m$，与上界相等。$w=0$ 时直接有 $R=0$。\hfill$\square$
 
-\subh{与已有论证的关系} 对区间端点排序并扫描相邻分段是经典的区间并长算法，见 Klee \refn{9}{}。Cohen、Gonen、Levin 与 Onn 在非线性多重覆盖模型 \refn{10}{} 中对预先给定的需求点与候选区间按覆盖深度计分。Rabban 与 Tokekar 的机器人容错覆盖模型 \refn{11}{}对失效子集取最坏情形。定理 6--8 将带标签的逐删长度、可连续移动的等长窗及支撑长度约束同时纳入。所核对材料中尚未找到九弧的上述数值或这组三段公式。
+\subh{按覆盖次数计分} Cohen 等 \refn{10}{第 1 节} 对给定点集与候选区间按整数需求和权重计分，分别考察恰好或至少达到需求的收益。固定本文的布局和删除编号后，每个正长度端点段可用其内一点代表，以段长为权重，需求取二。达到这一门槛的权重和恰为该次删后的双盖长度。段长若为有理数，权重可同乘公分母化为整数。插值引理中，端点顺序固定了各段的幸存标签，段长则随起点变化。所核对材料中尚未找到九弧的上述数值或这组三段公式。
 
 
 \newpage
@@ -380,7 +380,7 @@ $3/4<w\le1$ & 每个 $g_i\ge1-w$；$w=1$ 时自动成立。\\\bottomrule
 \subh{Lean 核验范围} 采用 Lean 4.36.0 与 mathlib v4.36.0。\texttt{exact\_value\_all\_windows} 证明定理 1 的全参数最优值；\texttt{odd\_all\_optimal\_layouts} 证明定理 2 表中七行的充要性。\texttt{even\_all\_optimal\_layouts} 证明定理 3--5 的偶数全窗宽分类。输入允许任意实数起点与重合标签，删后目标均为实际双盖集的 Lebesgue 长度。\texttt{gap\_cap\_real} 与五弧特例证明引理 1 的加强界。九弧有隙上确界、给定空隙的最大值、指定实际跨度的两段新值以及定理 8 的实线容量最大值均已形式化。
  
 另以幸存起点的间距独立重算删后长度，使用 Z3 对 $n=5,7,9,11,13,15$ 的全部实数相位及窗宽搜索反例。共 41 个非空分段或端点，均返回 \texttt{unsat}。偶数部分另以端点扫线穷举检验 373,198 个网格布局与窗宽组合，并检查 6,951 个中窗候选与扰动。两批均逐项比较删后长度和几何分类。对式 \eqref{ninefamily}，另用 Z3 的实线性算术证实，在 $w>0,\ 0\le t\le w$ 且容纳长度为 $3w+t$ 时，将起点排序并令首点为零，达到该值的坐标唯一。此唯一性另附可重放的求解器检验。
-\subh{GitHub 查重} 截至 2026 年 11 月 30 日，在已登录的 GitHub 全站代码搜索中完成 21 条有效查询，其中一条以已知文件作正对照。除第 3、4 节所引代码与手稿，还核对了离散目标的\href{https://github.com/ierabban/rcm/blob/9a0b70104cd87bb91ad458b60e54b5f62663d149/rcm.cpp\#L303-L340}{对抗单重覆盖程序}与\href{https://github.com/apulverizer/pyspatialopt/blob/80281b2f8cc980886e53c667230dd086c5e6fd46/pyspatialopt/models/covering.py\#L380-L440}{备用覆盖选址程序}，并在 \href{https://github.com/google-deepmind/formal-conjectures/tree/d0fda0934a9d758a213534fe0c14936c4386f777}{Formal Conjectures} 的固定版本中检索了 2,207 个 Lean 文件。所查材料中尚未定位到本文的部分覆盖分段公式及奇数布局的完整取等分类。偶数部分另按多重铺砌、部分区间多重覆盖和删点容错检索；所查原文中未定位到定理 3--5 的完整分类。两条追加代码查询分别组合九弧分数、双盖与圆周，以及六弧或偶数弧、双盖与单次删除。前者命中两个无关文件，后者返回零个文件。
+\subh{GitHub 查重} 截至 2026 年 11 月 30 日，在已登录的 GitHub 全站代码搜索中完成 21 条有效查询，其中一条以已知文件作正对照。Ishat-E-Rabban 与 Tokekar \refn{11}{式 (1)} 先为每个机器人选一条路径，再删去至多 $\alpha$ 条，使幸存路径覆盖的目标并集权重最小。取 $\alpha=1$ 就得到式 \eqref{obj} 的单删次序。两条同址正长弧单独的双盖收益均为零，合在一起则为 $w$，故此收益一般不具次模性。除第 3、4 节所引材料，还核对了该文的\href{https://github.com/ierabban/rcm/blob/9a0b70104cd87bb91ad458b60e54b5f62663d149/rcm.cpp\#L303-L340}{对抗单重覆盖程序}，以及另一个处理离散目标的\href{https://github.com/apulverizer/pyspatialopt/blob/80281b2f8cc980886e53c667230dd086c5e6fd46/pyspatialopt/models/covering.py\#L380-L440}{备用覆盖选址程序}，并在 \href{https://github.com/google-deepmind/formal-conjectures/tree/d0fda0934a9d758a213534fe0c14936c4386f777}{Formal Conjectures} 的固定版本中检索了 2,207 个 Lean 文件。所查材料中尚未定位到本文的部分覆盖分段公式及奇数布局的完整取等分类。偶数部分另按多重铺砌、部分区间多重覆盖和删点容错检索；所查原文中未定位到定理 3--5 的完整分类。两条追加代码查询分别组合九弧分数、双盖与圆周，以及六弧或偶数弧、双盖与单次删除。前者命中两个无关文件，后者返回零个文件。
 
 \subh{核对入口} 下表中的声明可在仓库的 \texttt{lean/} 目录中按名称定位。复验脚本在空目录中编译项目源码，再用 \texttt{leanchecker} 逐模块重放。
 \begin{center}\small
@@ -406,8 +406,8 @@ $3\mid n$ 的奇数族（定理 8） & \texttt{tripleRows\_capacity\_max}\\\bott
 \bibitemx{6}{P. Frasca, F. Garin, B. Gerencsér and J. M. Hendrickx. Optimal one-dimensional coverage by unreliable sensors. \emph{SIAM Journal on Control and Optimization}, 53 (2015), 3120--3140. \href{https://doi.org/10.1137/140968094}{doi:10.1137/140968094}.}
 \bibitemx{7}{O. Morales-Ponce. Optimal patrolling of high priority segments while visiting the unit interval with a set of mobile robots. \emph{Theoretical Computer Science}, 911 (2022), 1--18. 预印本发表于 2019 年，\href{https://arxiv.org/pdf/1910.01250\#page=8}{§5，引理 8 的证明}。 \href{https://doi.org/10.1016/j.tcs.2022.01.046}{doi:10.1016/j.tcs.2022.01.046}.}
 \bibitemx{8}{J. Czyzowicz, L. Gasieniec, A. Kosowski, E. Kranakis, D. Krizanc and N. Taleb. When patrolmen become corrupted: Monitoring a graph using faulty mobile robots. \emph{Algorithmica}, 79 (2017), 925--940. \href{https://people.scs.carleton.ca/~kranakis/Papers/fp-appendix.pdf\#page=8}{作者版，推论 1}。\href{https://doi.org/10.1007/s00453-016-0233-9}{doi:10.1007/s00453-016-0233-9}.}
-\bibitemx{9}{V. Klee. Can the measure of $\bigcup_{i=1}^{n}[a_i,b_i]$ be computed in less than $O(n\log n)$ steps? \emph{The American Mathematical Monthly}, 84 (1977), 284--285. \href{https://doi.org/10.1080/00029890.1977.11994336}{doi:10.1080/00029890.1977.11994336}.}
-\bibitemx{10}{R. Cohen, M. Gonen, A. Levin and S. Onn. On nonlinear multi-covering problems. \emph{Journal of Combinatorial Optimization}, 33 (2017), 645--659. \href{https://u.cs.biu.ac.il/~cohenr5/publications/nlc-joco.pdf}{作者版}。\href{https://doi.org/10.1007/s10878-015-9985-4}{doi:10.1007/s10878-015-9985-4}.}
-\bibitemx{11}{I. E. Rabban and P. Tokekar. Failure-resilient coverage maximization with multiple robots. \emph{IEEE Robotics and Automation Letters} (2021). \href{https://arxiv.org/abs/2007.02204}{arXiv:2007.02204}.}
+\bibitemx{9}{V. Klee. Can the measure of $\bigcup_{i=1}^{n}[a_i,b_i]$ be computed in less than $O(n\log n)$ steps? \emph{The American Mathematical Monthly}, 84(4) (1977), 284--285. \href{https://doi.org/10.1080/00029890.1977.11994336}{doi:10.1080/00029890.1977.11994336}.}
+\bibitemx{10}{R. Cohen, M. Gonen, A. Levin and S. Onn. On nonlinear multi-covering problems. \emph{Journal of Combinatorial Optimization}, 33(2) (2017), 645--659. \href{https://u.cs.biu.ac.il/~cohenr5/publications/nlc-joco.pdf}{作者版}。\href{https://doi.org/10.1007/s10878-015-9985-4}{doi:10.1007/s10878-015-9985-4}.}
+\bibitemx{11}{Md. Ishat-E-Rabban and P. Tokekar. Failure-resilient coverage maximization with multiple robots. \emph{IEEE Robotics and Automation Letters}, 6(2) (2021), 3894--3901.\\ \href{https://doi.org/10.1109/LRA.2021.3067275}{doi:10.1109/LRA.2021.3067275}. \href{https://arxiv.org/abs/2007.02204}{arXiv:2007.02204}.}
 \endgroup
 \end{document}
