@@ -8,11 +8,6 @@ Place $`n`$ arcs, each of length $`w`$, on a circle of circumference one. Their 
 
 The paper gives the exact optimum for every $`n\ge1`$ and $`0\le w\le1`$. It also classifies all optimal layouts at every width, including the transition points, for every positive even $`n`$ and every odd $`n\ge5`$. [Main Lean theorem](lean/AllWindows.lean#L90) · [Kernel replay log](verification/lean-replay.txt)
 
-| Manuscript | PDF | LaTeX |
-| --- | --- | --- |
-| English | [Read the paper](paper/double-coverage-en.pdf) | [Source](paper/double-coverage-en.tex) |
-| <sub>中文</sub> | <sub>[中文论文](paper/double-coverage.pdf)</sub> | <sub>[中文源码](paper/double-coverage.tex)</sub> |
-
 **AI contribution.** OpenAI’s Codex carried out most of the work on this repository, including developing the proofs, formalizing them in Lean, writing the verification scripts, and drafting both language editions. The project initiator chose the research direction and proposed further cases to investigate.
 
 <sub>证明推导、Lean 形式化、核验脚本与中英文稿件主要由 Codex 完成。项目发起人选题并提出后续问题。</sub>
@@ -28,6 +23,10 @@ Take $`n=7`$ and $`w=1/10`$. In units of $`1/30`$, place the starts at $`0,0,2,3
 ![Seven arcs cover the first nine cells at least twice. The third, fifth and seventh cells are covered three times.](paper/figures/staggered-rows.png)
 
 All nine cells are covered at least twice. Every arc contains at least one triply covered cell, so deleting it loses at most two cells of double coverage. Deleting any arc in row A loses exactly two. The guarantee is **$`7/30`$**, and no placement can improve it. With equally spaced starts, the distance between neighbors exceeds the arc length, so even the initial double coverage is zero.
+
+**Why is $`7/30`$ the upper bound?** For any layout, let $`D`$ and $`T`$ be the lengths covered at least twice and at least three times, respectively. Deleting arc $`i`$ loses exactly the length $`L_i`$ of its portion covered exactly twice. The worst deletion therefore leaves $`R=D-\max_i L_i`$. Every point covered exactly twice contributes to two deletion losses, so $`\sum_i L_i=2(D-T)`$.
+
+Here the seven arcs have total length $`7w=7/10<1`$, so every layout leaves a gap. Cut there and number the arcs 1 through 7 in order of their starts. Since their lengths are equal, the two arcs covering any point of depth two have consecutive labels. Exactly one label is even, so the losses for arcs 2, 4 and 6 sum to $`D-T`$. One of them loses at least $`(D-T)/3`$, giving $`3R\le 2D+T\le 7w`$. The last inequality counts two layers on the doubly covered region and a third wherever present. Dividing by three gives $`R\le 7/30`$. [Proof for odd numbers of arcs](paper/double-coverage-en.tex#L113) · [Loss identities in Lean](lean/RealLoss.lean#L56)
 
 <a name="全部窗宽的最优值"></a>
 
@@ -101,7 +100,7 @@ On every push and pull request, GitHub Actions type-checks both standalone proof
 
 For nine arcs on a segment of length $`L`$, with $`w\gt 0`$ and $`3w\le L\le4w`$, Lean proves the optimum $`(L+9w)/4`$. A separate Z3 check verifies that the maximizing coordinates in Eq. (5) are unique once the starts are sorted and the first is translated to zero. [Segment maximum](lean/TripleRowsInterpolation.lean#L194) · [Nine-arc computation](code/check_nine_gap.py)
 
-From `paper/`, run `tectonic double-coverage-en.tex` to compile the English paper or `tectonic double-coverage.tex` for the Chinese edition. The Chinese edition uses Songti SC and Hiragino Sans GB, with Noto Serif CJK SC and Noto Sans CJK SC as alternatives.
+From `paper/`, run `tectonic double-coverage-en.tex` to compile the English paper or `tectonic double-coverage.tex` for the Chinese edition. The Chinese edition uses Songti SC and Hiragino Sans GB, with Noto Serif CJK SC and Noto Sans CJK SC as alternatives. [English LaTeX source](paper/double-coverage-en.tex) · <sub>[中文 LaTeX 源码](paper/double-coverage.tex)</sub>
 
 ## License
 

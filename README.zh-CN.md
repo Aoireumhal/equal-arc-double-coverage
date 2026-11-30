@@ -4,11 +4,6 @@
 
 **AI 参与说明。** 本仓库的大部分工作由 OpenAI 的 AI 工具 Codex 完成，包括证明推导、Lean 形式化、核验脚本和中英文论文的撰写。项目发起人选定研究方向，并提出进一步要研究的情形。
 
-| 论文版本 | PDF | LaTeX |
-| --- | --- | --- |
-| 中文 | [阅读中文论文](paper/double-coverage.pdf) | [中文源码](paper/double-coverage.tex) |
-| English | [Read the paper in English](paper/double-coverage-en.pdf) | [English source](paper/double-coverage-en.tex) |
-
 在周长为 1 的圆上放置 $`n`$ 条长度都为 $`w`$ 的弧，起点可以取任意实数，也可以重合。布局排好后，删去其中一条，量出圆上仍被至少两条弧覆盖的总长度。对手可以挑选损失最大的一条。怎样放置这 $`n`$ 条弧，能让剩下的双重覆盖尽可能长？
 
 本文给出每个 $`n\ge 1`$、每个 $`0\le w\le 1`$ 的精确最优值，并刻画所有正偶数 $`n`$ 和奇数 $`n\ge5`$ 在各个窗宽及临界点的全部最优布局。
@@ -22,6 +17,10 @@
 ![七弧错位布局，两列共同覆盖前九格，三重覆盖出现在第 3、5、7 格](paper/figures/staggered-rows.png)
 
 前九格都有双重覆盖。每条弧至少含一格三重覆盖，所以删一条最多损失两格；删去 A 列任意一条恰好损失两格。这个布局保证 **$`7/30`$**，也是所有布局能保证的最大值。同样七条弧若等距放置，因为弧长小于相邻起点间距，双重覆盖长度为零。
+
+**为什么上界也是 $`7/30`$？** 对任意布局，记 $`D`$、$`T`$ 分别为至少被覆盖两次、三次的总长度。删去第 $`i`$ 条弧时，损失恰好是该弧上原本只被覆盖两次的那部分长度，记为 $`L_i`$。因此最坏删除后仍有 $`R=D-\max_i L_i`$ 的双重覆盖。每个恰被覆盖两次的点计入两条弧的删除损失，故 $`\sum_i L_i=2(D-T)`$。
+
+七条弧的总长度为 $`7w=7/10<1`$，怎样摆放都留有空隙。在空隙处剪开圆，按起点顺序给各弧编号 1 至 7。由于弧长相等，恰被覆盖两次的点所在的两条弧编号连续，其中恰有一个偶数。因此第 2、4、6 条弧的删除损失之和为 $`D-T`$，其中至少有一条，删去时损失不小于 $`(D-T)/3`$。于是 $`3R\le 2D+T\le 7w`$，其中后一不等式把双盖区计两层、有第三层之处再计一层，总量至多是七条弧的总长。除以三便得到 $`R\le 7/30`$。[奇数条弧的一般证明](paper/double-coverage.tex#L115) · [删除损失恒等式的 Lean 证明](lean/RealLoss.lean#L56)
 
 ## 全部窗宽的最优值
 
@@ -83,7 +82,7 @@ PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations 
 
 对九条弧，若允许使用的线段长度 $`L`$ 满足 $`3w\le L\le4w`$ 且 $`w\gt 0`$，Lean 证明了最大值为 $`(L+9w)/4`$。把起点排序并将第一个平移到零后，最优坐标的唯一性由 Z3 单独核验，坐标见论文式（5）。[线段上的最大值](lean/TripleRowsInterpolation.lean#L194) · [九弧计算脚本](code/check_nine_gap.py)
 
-在 `paper/` 目录中运行 `tectonic double-coverage.tex` 可重新编译中文论文，运行 `tectonic double-coverage-en.tex` 可重新编译英文论文。中文排版需安装宋体和黑体，或 Noto Serif CJK SC 与 Noto Sans CJK SC。
+在 `paper/` 目录中运行 `tectonic double-coverage.tex` 可重新编译中文论文，运行 `tectonic double-coverage-en.tex` 可重新编译英文论文。中文排版需安装宋体和黑体，或 Noto Serif CJK SC 与 Noto Sans CJK SC。[中文 LaTeX 源码](paper/double-coverage.tex) · [English LaTeX source](paper/double-coverage-en.tex)
 
 ## 许可证
 
