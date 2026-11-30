@@ -68,25 +68,30 @@ C(w)&=1-6/n+2w.
 \end{aligned}
 ```
 
-Let $`U`$ denote the layout with $`n`$ equally spaced starts. The starts of $`A_w`$, counted with multiplicity, are
+Let $`U`$ denote the layout with $`n`$ equally spaced starts. The two indexed lists below give the starts of $`A_w`$. Their multiset union counts each entry, including repeated starts.
 
 <a name="eq-2"></a>
 
 **(2)**
 
 ```math
-\begin{gathered}
-\{jw:0\le j<m\} \\
-{}\uplus\{j(1-1/m)w:0\le j\le m\}.
-\end{gathered}
+A_w=E_w\uplus O_w,
 ```
 
-| Arc width | Optimum $`V_n(w)`$ | An optimal layout |
-| --- | --- | --- |
-| $`0\le w\le u`$ | $`aw`$ | Staggered rows $`A_w`$ |
-| $`u\le w\le2/n`$ | $`B(w)`$ | Equally spaced $`U`$ |
-| $`2/n\le w\le3/n`$ | $`C(w)`$ | Equally spaced $`U`$ |
-| $`3/n\le w\le1`$ | $`1`$ | Equally spaced $`U`$ |
+```math
+E_w=\{jw\}_{j=0}^{m-1},
+```
+
+```math
+O_w=\{j(1-1/m)w\}_{j=0}^{m}.
+```
+
+| Odd numbers of arcs: optimum and an attaining layout |
+| --- |
+| $`0\le w\le u`$<br>$`V_n(w)=aw`$ · Staggered rows $`A_w`$ |
+| $`u\le w\le2/n`$<br>$`V_n(w)=B(w)`$ · Equally spaced $`U`$ |
+| $`2/n\le w\le3/n`$<br>$`V_n(w)=C(w)`$ · Equally spaced $`U`$ |
+| $`3/n\le w\le1`$<br>$`V_n(w)=1`$ · Equally spaced $`U`$ |
 
 Adjacent formulas agree at their common endpoint. For $`n=5`$, $`u=2/5`$ and the second interval reduces to a point.
 
@@ -273,15 +278,15 @@ For $`n=5,w\ge2/5`$, a layout with a gap satisfies $`R\le3w/2\le2w-1/5=C(w)`$, a
 
 Let $`n=2m+1\ge5`$. Order the starts cyclically and extend them by $`x_{i+n}=x_i+1`$. Write $`g_i=x_{i+1}-x_i`$ for the forward gaps, allowing $`g_i=0`$. The table lists all optimal layouts up to rotation and relabeling.
 
-| Width | Necessary and sufficient condition |
-| --- | --- |
-| $`w=0`$ | Any layout |
-| $`0<w<u`$ | $`A_w`$ only |
-| $`w=u`$ | Exactly the two classes $`A_w`$ and $`U`$ |
-| $`u<w\le2/n`$ | $`U`$ only (this range is empty for $`n=5`$) |
-| $`2/n<w<3/n`$ | $`g_{i+3}=g_i`$ and $`g_i+g_{i+1}\le w`$ for every $`i`$ |
-| $`w=3/n`$ | $`g_i+g_{i+1}+g_{i+2}=3/n`$ for every $`i`$ |
-| $`3/n<w\le1`$ | $`g_i+g_{i+1}+g_{i+2}\le w`$ for every $`i`$ |
+| Odd numbers of arcs: necessary and sufficient conditions |
+| --- |
+| $`w=0`$<br>Any layout |
+| $`0<w<u`$<br>$`A_w`$ only |
+| $`w=u`$<br>Exactly the two classes $`A_w`$ and $`U`$ |
+| $`u<w\le2/n`$<br>$`U`$ only (this range is empty for $`n=5`$) |
+| $`2/n<w<3/n`$<br>$`g_{i+3}=g_i`$ and $`g_i+g_{i+1}\le w`$ for every $`i`$ |
+| $`w=3/n`$<br>$`g_i+g_{i+1}+g_{i+2}=3/n`$ for every $`i`$ |
+| $`3/n<w\le1`$<br>$`g_i+g_{i+1}+g_{i+2}\le w`$ for every $`i`$ |
 
 ### Rigidity in the presence of a gap
 
@@ -396,13 +401,13 @@ At intermediate widths, equality requires depths in $`\{2,3\}`$ almost everywher
 
 For six arcs the optimum is $`2w`$ throughout $`0<w<1/2`$. The table classifies all equality cases by the presence or absence of an uncovered gap of positive length. At $`w=0`$ every layout is optimal.
 
-| Width | With a gap | Without a gap |
-| --- | --- | --- |
-| $`0<w<1/3`$ | Families below | No optimum |
-| $`w=1/3`$ | Families below | $`s_i=1/3`$ |
-| $`1/3<w<1/2`$ | Families below | $`s_i\le w\le t_i`$ and<br>$`t_{i+2}=t_i`$ |
-| $`w=1/2`$ | None | $`t_i=1/2`$ |
-| $`1/2<w\le1`$ | None | $`t_i\le w`$ (automatic at $`w=1`$) |
+| Six arcs: all optimal layouts by width |
+| --- |
+| $`0<w<1/3`$<br>**With a gap** · Families below<br>**Without a gap** · No optimum |
+| $`w=1/3`$<br>**With a gap** · Families below<br>**Without a gap** · $`s_i=1/3`$ |
+| $`1/3<w<1/2`$<br>**With a gap** · Families below<br>**Without a gap** · $`s_i\le w\le t_i`$ and $`t_{i+2}=t_i`$ |
+| $`w=1/2`$<br>**With a gap** · None<br>**Without a gap** · $`t_i=1/2`$ |
+| $`1/2<w\le1`$<br>**With a gap** · None<br>**Without a gap** · $`t_i\le w`$ (automatic at $`w=1`$) |
 
 Cut at a gap and translate the first start to $`0`$. In each family the last start plus $`w`$ must be strictly less than $`1`$, precisely the condition that this cut leaves a gap of positive length.
 
@@ -432,13 +437,13 @@ For example, at $`w=1/3`$ put three arcs at each of $`0,1/2`$. Every deletion le
 
 With two arcs every layout is optimal and scores zero. For four arcs the classification is as follows.
 
-| Width | All optimal layouts |
-| --- | --- |
-| $`w=0`$ or $`w=1/2`$ | Any layout. |
-| $`0<w<1/2`$ | At most two distinct starts, or all starts in a closed arc of length $`w`$. |
-| $`1/2<w<3/4`$ | Gaps $`a,b,a,b`$, with $`a+b=1/2`$ and $`\max(a,b)\le1-w`$. |
-| $`w=3/4`$ | Four equally spaced starts only. |
-| $`3/4<w\le1`$ | Every $`g_i\ge1-w`$ (automatic at $`w=1`$). |
+| Four arcs: all optimal layouts by width |
+| --- |
+| $`w=0`$ or $`w=1/2`$<br>Any layout. |
+| $`0<w<1/2`$<br>At most two distinct starts, or all starts in a closed arc of length $`w`$. |
+| $`1/2<w<3/4`$<br>Gaps $`a,b,a,b`$, with $`a+b=1/2`$ and $`\max(a,b)\le1-w`$. |
+| $`w=3/4`$<br>Four equally spaced starts only. |
+| $`3/4<w\le1`$<br>Every $`g_i\ge1-w`$ (automatic at $`w=1`$). |
 
 ### Proof
 
