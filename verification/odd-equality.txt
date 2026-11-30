@@ -1,0 +1,45 @@
+Python 3.14.2
+$ python3 -B check_odd_equality.py
+Z3 version 5.3.3 - 64 bit
+n=5  zero  unsat
+n=5  short  unsat
+n=5  switch  unsat
+n=5  two-three  unsat
+n=5  threshold  unsat
+n=5  full  unsat
+n=7  zero  unsat
+n=7  short  unsat
+n=7  switch  unsat
+n=7  middle  unsat
+n=7  two-three  unsat
+n=7  threshold  unsat
+n=7  full  unsat
+n=9  zero  unsat
+n=9  short  unsat
+n=9  switch  unsat
+n=9  middle  unsat
+n=9  two-three  unsat
+n=9  threshold  unsat
+n=9  full  unsat
+n=11  zero  unsat
+n=11  short  unsat
+n=11  switch  unsat
+n=11  middle  unsat
+n=11  two-three  unsat
+n=11  threshold  unsat
+n=11  full  unsat
+n=13  zero  unsat
+n=13  short  unsat
+n=13  switch  unsat
+n=13  middle  unsat
+n=13  two-three  unsat
+n=13  threshold  unsat
+n=13  full  unsat
+n=15  zero  unsat
+n=15  short  unsat
+n=15  switch  unsat
+n=15  middle  unsat
+n=15  two-three  unsat
+n=15  threshold  unsat
+n=15  full  unsat
+Exit status: 0

@@ -1,0 +1,347 @@
+$ lake exe cache get Mathlib.Algebra.Ring.Periodic Mathlib.Data.Fin.Tuple.Sort Mathlib.Data.Int.GCD Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.MeasureTheory.Measure.Real Mathlib.Order.Int.LeastGreatest Mathlib.Tactic.FieldSimp Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 2700 file(s)
+$ lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake-manifest.json SHA-256 b49c562c636e1c13b3f01206444802251c1e348402355322c285738003925770
+
+SHA-256 e17d8a483217eaef00ff9379e61e8a41485d9c6d950e571beca14f8b5256d119 RealLineModel.lean
+$ lean -j 1 -o RealLineModel.olean RealLineModel.lean
+$ leanchecker --verbose RealLineModel
+replaying RealLineModel
+
+SHA-256 1a8ee6fe79e68a7668033af54bd608ab09d6d4c41ea222f6217ee54aa2639496 RealCircle.lean
+$ lean -j 1 -o RealCircle.olean RealCircle.lean
+'DoubleHits.RealCircle.survives_of_no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.volume_survives_rotate_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.volume_preimage_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.volume_survives_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.sorted_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealCircle
+replaying RealCircle
+
+SHA-256 93c9f48885bcd54a6eb51b4c144c0d1395753b19d984b24c80d84b6b0e207427 RealNoGap.lean
+$ lean -j 1 -o RealNoGap.olean RealNoGap.lean
+$ leanchecker --verbose RealNoGap
+replaying RealNoGap
+
+SHA-256 a4df401e6fa564fbed52801716ac310045374cf7c559ec4a8eabd957e759e020 CircleBranch.lean
+$ lean -j 1 -o CircleBranch.olean CircleBranch.lean
+$ leanchecker --verbose CircleBranch
+replaying CircleBranch
+
+SHA-256 a5f2bbe8e06ea9bf8d6583bd01277a792f3f6771d0329ebaf3f09c57b96ee4b8 RealScore.lean
+$ lean -j 1 -o RealScore.olean RealScore.lean
+$ leanchecker --verbose RealScore
+replaying RealScore
+
+SHA-256 53680b537929d115f0b5af08c30afe4792f2ca1b2a790400a7c0b8b80c0ccb64 RealRigidity.lean
+$ lean -j 1 -o RealRigidity.olean RealRigidity.lean
+'DoubleHits.RealLine.apart_of_selected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.seven_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.selected_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.triple_window_eq_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.endpoint_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.sorted_starts_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealRigidity
+replaying RealRigidity
+
+SHA-256 4bf362cbb72147555f70f1bd919496ad8e1923ed16a24a90cb8515751bc1bf1f RealRows.lean
+$ lean -j 1 -o RealRows.olean RealRows.lean
+'DoubleHits.RealLine.twoRows_survives_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealRows
+replaying RealRows
+
+SHA-256 5309abd2c2a59f4811bf4d981ffb60ef1ddf096a5e881af2fefc9cf0afa46937 RealShortBound.lean
+$ lean -j 1 -o RealShortBound.olean RealShortBound.lean
+$ leanchecker --verbose RealShortBound
+replaying RealShortBound
+
+SHA-256 b0e1c4114bc8ec8d59f4a6c7efb4b75f9b6a6de17de97f67226a0218b3767246 RealSpacing.lean
+$ lean -j 1 -o RealSpacing.olean RealSpacing.lean
+'DoubleHits.RealSpacing.ae_circle_iff_finite_spacings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.ae_circle_iff_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.block_iff_circle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealSpacing
+replaying RealSpacing
+
+SHA-256 eaa2e1e580e126c22af23c8d274463b4715ecb53f7cf8901c2b9f9c4eafd0c0c RealLoss.lean
+$ lean -j 1 -o RealLoss.olean RealLoss.lean
+'DoubleHits.RealCircle.survives_eq_sdiff_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.volume_survives_eq_sub_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.sum_volume_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealLoss
+replaying RealLoss
+
+SHA-256 a72c3f32677329c6bdd3e32c501e2e129cdcd5b6b359e27be9a81be6207abd2a CoverageValue.lean
+$ lean -j 1 -o CoverageValue.olean CoverageValue.lean
+$ leanchecker --verbose CoverageValue
+replaying CoverageValue
+
+SHA-256 cf5ba9ca1a15d492563ab7f00a3b0e668a8f00588510964d785a467e5fbf6389 RealSimpleRows.lean
+$ lean -j 1 -o RealSimpleRows.olean RealSimpleRows.lean
+'DoubleHits.RealCircle.volume_survives_colocated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.volume_survives_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealSimpleRows
+replaying RealSimpleRows
+
+SHA-256 9d3ce8efde8f33b874f97ff80075481ffb92e342176c2c7a05f35b702801b98d RealAllBounds.lean
+$ lean -j 1 -o RealAllBounds.olean RealAllBounds.lean
+$ leanchecker --verbose RealAllBounds
+replaying RealAllBounds
+
+SHA-256 c3a1e7e8e4e7602bade91c754be5761473e8e7f75f90bc2cb5e00d44246cd919 RealUniform.lean
+$ lean -j 1 -o RealUniform.olean RealUniform.lean
+'DoubleHits.RealCircle.uniform_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.uniform_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.uniform_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealUniform
+replaying RealUniform
+
+SHA-256 de9e7f02ff75a55ece005e58d32a12f6b1e11c5e4daf5e8a10601cd9dfa80cb2 AllWindows.lean
+$ lean -j 1 -o AllWindows.olean AllWindows.lean
+'DoubleHits.RealCircle.odd_short_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.exact_value_all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose AllWindows
+replaying AllWindows
+
+SHA-256 d0b723b5bbf33b1ed4475a8f76329c6d6d9bd67806af0a2f96e150926a6eb7aa DoubleCover.lean
+$ lean -j 1 -o DoubleCover.olean DoubleCover.lean
+'DoubleHits.RealCircle.odd_short_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_score_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose DoubleCover
+replaying DoubleCover
+
+SHA-256 83683d36b08155f43c996ec590c136e33a9bb95b68f8961544ae1b268a20f048 OrderedLayouts.lean
+$ lean -j 1 -o OrderedLayouts.olean OrderedLayouts.lean
+$ leanchecker --verbose OrderedLayouts
+replaying OrderedLayouts
+
+SHA-256 b800eb554983779671040424c157f394892c0556ff6e6687b61926de0d261fb5 EqualityBranches.lean
+$ lean -j 1 -o EqualityBranches.olean EqualityBranches.lean
+$ leanchecker --verbose EqualityBranches
+replaying EqualityBranches
+
+SHA-256 d30235d87e315436a52fb8c19d9721d73e5a36c576cf6302e3a8a2bbe5b7702c EqualityDepthSpacing.lean
+$ lean -j 1 -o EqualityDepthSpacing.olean EqualityDepthSpacing.lean
+$ leanchecker --verbose EqualityDepthSpacing
+replaying EqualityDepthSpacing
+
+SHA-256 d8fcd72b3e57914d3c25337b386be14e2b4e2aa5b5cde71b6e0be048838d93df EqualityDepth.lean
+$ lean -j 1 -o EqualityDepth.olean EqualityDepth.lean
+$ leanchecker --verbose EqualityDepth
+replaying EqualityDepth
+
+SHA-256 29331ba33296c48344799b63f72c22107c0c9168a9824f7183ecbf6937840659 EqualityPairs.lean
+$ lean -j 1 -o EqualityPairs.olean EqualityPairs.lean
+'DoubleHits.RealSpacing.circle_loss_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.pairLength_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.pairLength_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose EqualityPairs
+replaying EqualityPairs
+
+SHA-256 3239ac9f80eeaaaffb40257d60e877fe88f644faa8ff19c33d697730a5c047cc EqualityGaps.lean
+$ lean -j 1 -o EqualityGaps.olean EqualityGaps.lean
+'DoubleHits.RealSpacing.short_equalLoss_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.middle_equalLoss_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.one_period_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose EqualityGaps
+replaying EqualityGaps
+
+SHA-256 2393813fa6cd3e0d611da71915b9d08bd496c5c2a36943904ec11ef5f736e590 EqualityFull.lean
+$ lean -j 1 -o EqualityFull.olean EqualityFull.lean
+'DoubleHits.RealCircle.full_deletions_iff_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.full_deletions_iff_spacings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.critical_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose EqualityFull
+replaying EqualityFull
+
+SHA-256 9c86118da36e8571517f8ccff17fe6e9393615548429236bbb6dc878a118a233 EqualityBands.lean
+$ lean -j 1 -o EqualityBands.olean EqualityBands.lean
+$ leanchecker --verbose EqualityBands
+replaying EqualityBands
+
+SHA-256 45a4166b0390e28fc80406a29f344cad27498f6253460d567b796d3cd1a2ec20 AllOptimalLayouts.lean
+$ lean -j 1 -o AllOptimalLayouts.olean AllOptimalLayouts.lean
+'DoubleHits.RealCircle.odd_all_optimal_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.switch_distinct_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose AllOptimalLayouts
+replaying AllOptimalLayouts
+
+SHA-256 c1a71733a4b2a0c08172afce9f0d9ff8242846977062eb6e7652a793cb7a9aaf ExamplesWide.lean
+$ lean -j 1 -o ExamplesWide.olean ExamplesWide.lean
+'DoubleHits.ExamplesWide.nine_each_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.ExamplesWide.nine_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.ExamplesWide.five_switch_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.ExamplesWide.seven_switch_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose ExamplesWide
+replaying ExamplesWide
+
+SHA-256 2f4ca4bc6f9dedd58407657af0b031b4b71776b50fb34f78f6c7ba376d01fc4b GapCap.lean
+$ lean -j 1 -o GapCap.olean GapCap.lean
+$ leanchecker --verbose GapCap
+replaying GapCap
+
+SHA-256 2ab43fb469290092e94c02eabc1457f4f91ccdd2517f71a738881df0d4a06bc1 EvenObjective.lean
+$ lean -j 1 -o EvenObjective.olean EvenObjective.lean
+$ leanchecker --verbose EvenObjective
+replaying EvenObjective
+
+SHA-256 d565fa3e23c65b0e9634244dffccc99579e91466be5d591f1e94238890f72a55 EvenNoSingle.lean
+$ lean -j 1 -o EvenNoSingle.olean EvenNoSingle.lean
+'DoubleHits.RealSpacing.ae_circle_no_single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose EvenNoSingle
+replaying EvenNoSingle
+
+SHA-256 49e6ed5ff3b268ecbfeadb5e355890dc07c051842960500122fe7f2cae94a972 EvenShort.lean
+$ lean -j 1 -o EvenShort.olean EvenShort.lean
+$ leanchecker --verbose EvenShort
+replaying EvenShort
+
+SHA-256 d4233bf789dfb8df39b58bf3a055e1c572b83ce7bc5473a764997c6f5c24f384 EvenPairs.lean
+$ lean -j 1 -o EvenPairs.olean EvenPairs.lean
+$ leanchecker --verbose EvenPairs
+replaying EvenPairs
+
+SHA-256 84036af65876841fbd444614dea0ff4efa634aca2df0961dd06b879a6f22c892 EvenMiddle.lean
+$ lean -j 1 -o EvenMiddle.olean EvenMiddle.lean
+'DoubleHits.RealSpacing.equalLoss_iff_pair_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.middle_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.six_period_of_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.middle_alternating_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose EvenMiddle
+replaying EvenMiddle
+
+SHA-256 841fec97d4f78093f33629a854f1c12b9d4e2349d4c1e2d230f4ce0ee1c9b2ab EvenFour.lean
+$ lean -j 1 -o EvenFour.olean EvenFour.lean
+$ leanchecker --verbose EvenFour
+replaying EvenFour
+
+SHA-256 2cf7ed7d30ac522a0fe009c1f5946a3ed2174c9a07a402c4351e8842ea94ea4f EvenMany.lean
+$ lean -j 1 -o EvenMany.olean EvenMany.lean
+$ leanchecker --verbose EvenMany
+replaying EvenMany
+
+SHA-256 adff1ce5e15d0a820ebaff344a74e06bd2a2fece21973ecffd1b1fe7ace7b23e SixCovered.lean
+$ lean -j 1 -o SixCovered.olean SixCovered.lean
+$ leanchecker --verbose SixCovered
+replaying SixCovered
+
+SHA-256 ccbc18ee0fed40cdeadbc08bcd0b522fa61014fdfef22117a07d7d1a96a14b76 SixGapFamilies.lean
+$ lean -j 1 -o SixGapFamilies.olean SixGapFamilies.lean
+$ leanchecker --verbose SixGapFamilies
+replaying SixGapFamilies
+
+SHA-256 16201dcd081df22e32921bf2993e0a976f4c5c6d5b693048ad079920fad66afa EvenOptimalLayouts.lean
+$ lean -j 1 -o EvenOptimalLayouts.olean EvenOptimalLayouts.lean
+'DoubleHits.RealCircle.even_all_optimal_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose EvenOptimalLayouts
+replaying EvenOptimalLayouts
+
+SHA-256 f91097c23f3ec69f1cefad904565e7e14e56ee9f0c85e05aeb7ad94e26db7425 NineGapSupport.lean
+$ lean -j 1 -o NineGapSupport.olean NineGapSupport.lean
+$ leanchecker --verbose NineGapSupport
+replaying NineGapSupport
+
+SHA-256 aea67f786f6d581920c0317f1c13d457dba7dc88af13b3cab05cf80092804a36 NineGapUpper.lean
+$ lean -j 1 -o NineGapUpper.olean NineGapUpper.lean
+$ leanchecker --verbose NineGapUpper
+replaying NineGapUpper
+
+SHA-256 d6e99c07f7abc40bf9132569f1a572278e564ff5415507ce907f1c4357fc60d4 NineGapWitness.lean
+$ lean -j 1 -o NineGapWitness.olean NineGapWitness.lean
+$ leanchecker --verbose NineGapWitness
+replaying NineGapWitness
+
+SHA-256 2f12e67fc41fdf088f9c12902d4cde583dc8fb2d0c7e11f6d24bd31253722e0c NineGapFixed.lean
+$ lean -j 1 -o NineGapFixed.olean NineGapFixed.lean
+$ leanchecker --verbose NineGapFixed
+replaying NineGapFixed
+
+SHA-256 508598e8bee375ae069e7985c7eaa01921e520b25345ed67aca5e9d7d45d35ed NineGapValue.lean
+$ lean -j 1 -o NineGapValue.olean NineGapValue.lean
+'DoubleHits.RealCircle.nine_three_tenths_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_three_tenths_gap_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose NineGapValue
+replaying NineGapValue
+
+SHA-256 6f61c846dfb64c0a57627279e4811d3e54b7b312c5879977f83f1f9db5651619 NineExactSpan.lean
+$ lean -j 1 -o NineExactSpan.olean NineExactSpan.lean
+'DoubleHits.NineExactSpan.descending_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.NineExactSpan.plateau_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose NineExactSpan
+replaying NineExactSpan
+
+SHA-256 fe80c78eda28c0040b41399e50477685e42db78aa7f4d2e7472d211d11129c21 EndpointInterpolation.lean
+$ lean -j 1 -o EndpointInterpolation.olean EndpointInterpolation.lean
+$ leanchecker --verbose EndpointInterpolation
+replaying EndpointInterpolation
+
+SHA-256 a6adc504b9f8fb3dccd0deec7c6356791f5b3efece612d5a36c1574f41fd16af TripleRowsInterpolation.lean
+$ lean -j 1 -o TripleRowsInterpolation.olean TripleRowsInterpolation.lean
+'DoubleHits.RealLine.tripleRows_capacity_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose TripleRowsInterpolation
+replaying TripleRowsInterpolation
+$ lean AuditMain.lean
+'DoubleHits.RealCircle.exact_value_all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_score_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_short_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_zero_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_switch_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.switch_distinct_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_after_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_middle_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_middle_coprime_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_critical_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_above_critical_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.odd_all_optimal_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.even_all_optimal_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.six_all_below_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.six_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.six_covered_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.six_gap_shape_of_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.six_guarantee_of_gap_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.even_strict_short_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.even_two_boundary_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.even_middle_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.general_critical_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.general_wide_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.even_zero_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.unit_all_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.two_all_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.gap_cap_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.five_gap_cap_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_gap_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.ExamplesWide.nine_each_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.ExamplesWide.nine_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.ExamplesWide.five_switch_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.ExamplesWide.seven_switch_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.EvenFour.four_optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.EvenFour.three_arc_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.middle_alternating_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealSpacing.six_period_of_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.fitsSpan_iff_gapAfter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_fixed_span_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_gapped_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_gapped_attained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_three_tenths_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_three_tenths_gap_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_width_one_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealCircle.nine_gap_width_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.NineGap.line_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.NineGap.circle_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.span_ledger_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.NineExactSpan.descending_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.NineExactSpan.plateau_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.volume_survives_blend_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.volume_survives_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.tripleRows_middle_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleHits.RealLine.tripleRows_capacity_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations audited.

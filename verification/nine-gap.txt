@@ -1,0 +1,15 @@
+Python 3.14.2
+$ python3 -B check_nine_gap.py
+Z3 version 5.3.3 - 64 bit
+Z3 optimum on the closed domain: 37/40; starts: 0 0 3/40 3/10 7/20 2/5 5/8 7/10 7/10
+  A larger score on the closed domain: unsat
+  A positive gap with score at least 37/40: unsat
+  Another sorted layout reaching the bound with span budget 3w+s (0 <= s <= w): unsat
+  A real layout violating S, (S+9w)/4 or 13w/4: unsat
+  A real layout violating max(3w, (17w-S)/4) for prescribed span S: unsat
+For 0 <= s <= w, deletion scores are 3w + (s/4)*(1,1,2,1,2,1,2,1,1).
+  gap=0, deletion scores: 37/40 37/40 19/20 37/40 19/20 37/40 19/20 37/40 37/40
+  gap=1/1000, deletion scores: 3699/4000 3699/4000 1899/2000 3699/4000 1899/2000 3699/4000 1899/2000 3699/4000 3699/4000
+  gap=1/50, deletion scores: 23/25 23/25 47/50 23/25 47/50 23/25 47/50 23/25 23/25
+  gap=1/10, deletion scores: 9/10 9/10 9/10 9/10 9/10 9/10 9/10 9/10 9/10
+Exit status: 0
