@@ -2,7 +2,7 @@
 
 [English README](README.md)
 
-**AI 参与说明。** 本仓库的大部分工作由 OpenAI 的 AI 工具 Codex 完成，包括证明推导、Lean 形式化、核验脚本和中英文论文的撰写。项目发起人选定研究方向，并提出进一步要研究的情形。
+**AI 参与说明。** 证明推导、Lean 形式化、核验脚本和中英文稿件主要由 OpenAI 的 Codex 完成。项目发起人确定研究方向并提出后续研究要求。
 
 在周长为 1 的圆上放置 $`n`$ 条长度都为 $`w`$ 的弧，起点可以取任意实数，也可以重合。布局排好后，删去其中一条，量出圆上仍被至少两条弧覆盖的总长度。对手可以挑选损失最大的一条。怎样放置这 $`n`$ 条弧，能让剩下的双重覆盖尽可能长？
 
@@ -87,3 +87,13 @@ PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations 
 ## 许可证
 
 Lean 证明、脚本和构建配置采用 [Apache 2.0](LICENSES/Apache-2.0.txt)。中英文论文、原创插图和说明文字采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。[署名方式和适用范围](LICENSE)
+
+## 发布与验证记录
+
+本项目以 GitHub 研究稿发布。仓库未列出本稿的 arXiv 编号或独立同行评审报告。以下提交可用于追溯公开版本。首次公开前的逐步推导仅在有同期记录时才能还原。
+
+- [独立的覆盖与取等核验](https://github.com/Aoireumhal/equal-arc-double-coverage/commit/6d71d5079009fd05d649fe4e2eafd713dd79bfb4)
+- [修正复验在临时目录中找到错误 Lean 程序的问题](https://github.com/Aoireumhal/equal-arc-double-coverage/commit/c9a15b19ba3b43932b8f64bffe921354735d00c5)
+- [澄清两行公式并修正手机端分类表的显示](https://github.com/Aoireumhal/equal-arc-double-coverage/commit/4a19be8dbe53280645cf075cc9fa528fab521c0d)
+
+[完整提交历史](https://github.com/Aoireumhal/equal-arc-double-coverage/commits/main/)

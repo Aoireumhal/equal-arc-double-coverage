@@ -10,7 +10,7 @@ The paper gives the exact optimum for every $`n\ge1`$ and $`0\le w\le1`$. It als
 
 [Read the full proof](paper/proof.en.md) · <sub>[中文完整证明](paper/proof.zh-CN.md)</sub> · [Main Lean theorem](lean/AllWindows.lean#L90) · [Kernel replay log](verification/lean-replay.txt)
 
-**AI contribution.** OpenAI’s Codex carried out most of the work on this repository, including developing the proofs, formalizing them in Lean, writing the verification scripts, and drafting both language editions. The project initiator chose the research direction and proposed further cases to investigate.
+**AI contribution.** OpenAI’s Codex did most of the proof development, Lean formalization, verification scripting, and drafting in English and Chinese. The project initiator directed the research and requested follow-up investigations.
 
 <sub>证明推导、Lean 形式化、核验脚本与中英文稿件主要由 Codex 完成。项目发起人选题并提出后续问题。</sub>
 
@@ -109,3 +109,13 @@ From `paper/`, run `tectonic double-coverage-en.tex` to compile the English pape
 The Lean proofs, scripts and build configuration use [Apache 2.0](LICENSES/Apache-2.0.txt). Both papers, their original figures and the documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). [Attribution and scope](LICENSE)
 
 <sub>Lean 证明及脚本采用 Apache 2.0，论文、原创插图和说明文字采用 CC BY 4.0。</sub>
+
+## Publication and verification history
+
+The manuscript is public on GitHub. This repository lists no arXiv identifier or independent peer-review report for this manuscript. The commits below document public revisions. The first public snapshot sets the limit of what Git history can establish about earlier work.
+
+- [Independent coverage and equality checks](https://github.com/Aoireumhal/equal-arc-double-coverage/commit/6d71d5079009fd05d649fe4e2eafd713dd79bfb4)
+- [Fix the replay finding the wrong Lean binary in temporary directories](https://github.com/Aoireumhal/equal-arc-double-coverage/commit/c9a15b19ba3b43932b8f64bffe921354735d00c5)
+- [Clarify the two-row formula and fit classification tables to mobile screens](https://github.com/Aoireumhal/equal-arc-double-coverage/commit/4a19be8dbe53280645cf075cc9fa528fab521c0d)
+
+[Full commit history](https://github.com/Aoireumhal/equal-arc-double-coverage/commits/main/)
