@@ -57,6 +57,10 @@ For the smallest sizes, $`V_1=V_2=0`$ and $`V_3(w)=w`$. For four arcs the values
 
 **Requiring a gap changes the answer.** For nine arcs of width $`3/10`$, the unrestricted maximum is $`14/15`$. If a positive-length arc of the circle must stay uncovered, scores approach $`37/40`$ arbitrarily closely, but no such layout attains it. Requiring a gap of length at least $`\delta`$, with $`0\lt \delta\le7/10`$, gives an attained maximum of $`\min\{1-\delta,\,37/40-\delta/4\}`$. [Supremum](lean/NineGapValue.lean#L101) · [Prescribed gap](lean/NineGapValue.lean#L109)
 
+## Two deletions and higher coverage depths
+
+After two arbitrary arc deletions, how much of the circle remains covered at least twice? The supplement gives the exact short-width optimum for every number of arcs and six complete diagrams across all widths. Five diagrams treat double coverage with five through nine arcs. The sixth treats triple coverage with six arcs. Fix $`13/5<t<4`$ and take width $`w=t/n`$. For all sufficiently large $`n`$, another placement beats equally spaced starts. The exact optimum at intermediate widths for arbitrary $`n`$ remains open. [Results, proofs and replay instructions](multiple-deletions/README.md) · [English paper](multiple-deletions/短窗结构/circular-arc-deletions.pdf)
+
 <a name="和已有工作的区别"></a>
 
 ## Relation to earlier work
@@ -74,7 +78,7 @@ As of 30 November 2026, the papers and public code examined had yielded no direc
 
 ## Running Lean
 
-<sub>可从源码重放 45 个证明模块，并核对 57 项主要声明的公理依赖。 [中文详解](README.zh-CN.md#运行-lean)</sub>
+<sub>可从源码重放 48 个证明模块，并核对 65 项主要声明的公理依赖。 [中文详解](README.zh-CN.md#运行-lean)</sub>
 
 Install Python 3.10 or later and make Elan and Lake available on your command line. The project pins Lean 4.36.0 and mathlib v4.36.0. From the repository root, run the following commands. The first run needs internet access for the pinned dependencies and the official mathlib cache. [Elan installation](https://github.com/leanprover/elan#installation) · [Dependency lockfile](lean/lake-manifest.json)
 
@@ -83,15 +87,15 @@ cd lean
 python3 -B replay_real.py --fetch
 ```
 
-The script compiles 45 continuous-geometry proof modules in an empty temporary directory, replays each with `leanchecker`, and audits the axiom dependencies of 57 main declarations. A successful run ends with
+The script compiles 48 proof modules in an empty temporary directory, replays each with `leanchecker`, and audits the axiom dependencies of 65 main declarations. A successful run ends with
 
 ```text
-PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations audited.
+PASS: 48 modules freshly compiled and kernel-replayed; all 65 main declarations audited.
 ```
 
-Once the dependencies are available, rerun `python3 -B replay_real.py` from the same directory. An ordinary `lake build` compiles all 47 project modules, including two standalone proofs that import only `Std`. One derives coverage and deletion-loss bounds from finitely many cells of rational length. The other identifies exactly which cells of the staggered two-row construction retain double coverage after each deletion on an integer grid. The 45 modules in the independent replay prove the real-arc results without using either standalone file. [Rational cell bounds](lean/DoubleHits.lean) · [Two-row grid proof](lean/TwoRows.lean)
+Once the dependencies are available, rerun `python3 -B replay_real.py` from the same directory. An ordinary `lake build` compiles all 50 project modules, including two standalone proofs that import only `Std`. One derives coverage and deletion-loss bounds from finitely many cells of rational length. The other identifies exactly which cells of the staggered two-row construction retain double coverage after each deletion on an integer grid. Of the 48 modules in the independent replay, 45 prove the results for one deletion and three prove algebraic lemmas for multiple deletions. They are independent of the two standalone files. [Rational cell bounds](lean/DoubleHits.lean) · [Two-row grid proof](lean/TwoRows.lean)
 
-On every push and pull request, GitHub Actions type-checks both standalone proofs and runs the 45-module replay and 57-declaration audit. [View CI runs](https://github.com/Aoireumhal/equal-arc-double-coverage/actions/workflows/lean-replay.yml)
+On every push and pull request, GitHub Actions type-checks both standalone proofs and runs the 48-module replay and 65-declaration audit. A separate job replays the multiple-deletion certificates. [View CI runs](https://github.com/Aoireumhal/equal-arc-double-coverage/actions/workflows/lean-replay.yml)
 
 | What to check | Where to look |
 | --- | --- |
@@ -106,7 +110,7 @@ From `paper/`, run `tectonic double-coverage-en.tex` to compile the English pape
 
 ## License
 
-The Lean proofs, scripts and build configuration use [Apache 2.0](LICENSES/Apache-2.0.txt). Both papers, their original figures and the documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). [Attribution and scope](LICENSE)
+The Lean proofs, scripts and build configuration use [Apache 2.0](LICENSES/Apache-2.0.txt). The papers, including the multiple-deletion supplement, their original figures and the documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). [Attribution and scope](LICENSE)
 
 <sub>Lean 证明及脚本采用 Apache 2.0，论文、原创插图和说明文字采用 CC BY 4.0。</sub>
 

@@ -45,6 +45,12 @@ $$
 
 **要求布局留出空隙时，答案会改变。** 例如 $`n=9`$、$`w=3/10`$，自由圆上的最大值为 $`14/15`$。若要求留出一段正长度的未覆盖圆弧，得分可以任意接近 $`37/40`$，但每个可行布局的得分都严格小于它。若指定空隙至少长 $`\delta`$，其中 $`0\lt \delta\le7/10`$，最大值为 $`\min\{1-\delta,\,37/40-\delta/4\}`$，且可以达到。[上确界](lean/NineGapValue.lean#L101) · [指定空隙的最大值](lean/NineGapValue.lean#L109)
 
+## 任删两条后的覆盖
+
+任删两条弧后，圆周上还有多长能保持至少双重覆盖？附篇给出了任意弧数的短窗最优值，以及六张全宽相图。五至九弧各有一张删二双覆盖相图，六弧另有一张删二三重覆盖相图。令 $`t=nw`$，对每个固定的 $`13/5<t<4`$，当弧数充分大时等距布局严格次优。一般弧数在中等宽度的精确最优值仍待确定。[短宽证明](multiple-deletions/短窗结构/任意条数.md) · [六张全宽相图与证书](multiple-deletions/全宽相图/证明.md) · [等距次优的证明](multiple-deletions/短窗结构/首次转变.md)
+
+在仓库根目录运行 `bash multiple-deletions/verify.sh`，可用 Python 标准库复验全部六张相图、显式布局及周期构造。Lean 另行核验用于多删除证明的八条代数引理。[多删与高重覆盖证明](multiple-deletions/证明.md) · [非互素成簇](multiple-deletions/高重非互素/证明.md) · [复验脚本](multiple-deletions/verify.sh)
+
 ## 和已有工作的区别
 
 - **覆盖量已有先例。** Holst 研究随机等长弧覆盖圆周，衡量被给定数目以上圆弧覆盖的长度。这里固定弧数，自由选择起点，并对单条失效取最坏值。[Holst（1980）](https://doi.org/10.2307/3212948)
@@ -63,15 +69,15 @@ cd lean
 python3 -B replay_real.py --fetch
 ```
 
-脚本在临时空目录中重新编译 45 个连续几何证明模块，用 `leanchecker` 逐个重放，再检查 57 项主要声明的公理依赖。成功时最后一行为
+脚本在临时空目录中重新编译 48 个证明模块，用 `leanchecker` 逐个重放，再检查 65 项主要声明的公理依赖。成功时最后一行为
 
 ```text
-PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations audited.
+PASS: 48 modules freshly compiled and kernel-replayed; all 65 main declarations audited.
 ```
 
-依赖就绪后，在同一目录运行 `python3 -B replay_real.py` 即可再次重放。常规命令 `lake build` 编译全部 47 个项目模块，其中两份独立证明都只导入 `Std`。一份从有限个小段的有理长度及覆盖标签，推出覆盖量与删除损失的不等式。另一份在整数网格上逐格判定，错位双列删去任一条弧后，哪些小格仍被覆盖至少两次。独立重放的 45 个模块证明实数圆弧的结果，不依赖这两份文件。[有理分段的界](lean/DoubleHits.lean) · [双列的网格证明](lean/TwoRows.lean)
+依赖就绪后，在同一目录运行 `python3 -B replay_real.py` 即可再次重放。常规命令 `lake build` 编译全部 50 个项目模块，其中两份独立证明都只导入 `Std`。一份从有限个小段的有理长度及覆盖标签，推出覆盖量与删除损失的不等式。另一份在整数网格上逐格判定，错位双列删去任一条弧后，哪些小格仍被覆盖至少两次。独立重放的 48 个模块中，45 个证明单删结果，3 个证明多删除论证所用的代数引理。这 48 个模块都独立于上述两份文件。[有理分段的界](lean/DoubleHits.lean) · [双列的网格证明](lean/TwoRows.lean)
 
-每次推送或提交拉取请求时，GitHub Actions 都会单独检查这两份证明，再重放上述 45 个模块并核查 57 项声明。[查看 CI 运行记录](https://github.com/Aoireumhal/equal-arc-double-coverage/actions/workflows/lean-replay.yml)
+每次推送或提交拉取请求时，GitHub Actions 都会单独检查这两份证明，再重放上述 48 个模块并核查 65 项声明。另一个任务会从头复核多删证书。[查看 CI 运行记录](https://github.com/Aoireumhal/equal-arc-double-coverage/actions/workflows/lean-replay.yml)
 
 | 要检查的内容 | 入口 |
 | --- | --- |
@@ -86,7 +92,7 @@ PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations 
 
 ## 许可证
 
-Lean 证明、脚本和构建配置采用 [Apache 2.0](LICENSES/Apache-2.0.txt)。中英文论文、原创插图和说明文字采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。[署名方式和适用范围](LICENSE)
+Lean 证明、脚本和构建配置采用 [Apache 2.0](LICENSES/Apache-2.0.txt)。中英文论文、多删附篇、原创插图和说明文字采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。[署名方式和适用范围](LICENSE)
 
 ## 发布与验证记录
 
