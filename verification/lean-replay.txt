@@ -1,8 +1,3 @@
-$ lake exe cache get Mathlib.Algebra.Ring.Periodic Mathlib.Data.Fin.Tuple.Sort Mathlib.Data.Int.GCD Mathlib.MeasureTheory.Integral.Bochner.Set Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.MeasureTheory.Measure.Real Mathlib.Order.Int.LeastGreatest Mathlib.Tactic.FieldSimp Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
-Current branch: HEAD
-Using cache from origin: (some leanprover-community/mathlib4)
-No files to download
-Already decompressed 2700 file(s)
 $ lean --version
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 lake-manifest.json SHA-256 b49c562c636e1c13b3f01206444802251c1e348402355322c285738003925770
@@ -286,6 +281,29 @@ $ lean -j 1 -o TripleRowsInterpolation.olean TripleRowsInterpolation.lean
 'DoubleHits.RealLine.tripleRows_capacity_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker --verbose TripleRowsInterpolation
 replaying TripleRowsInterpolation
+
+SHA-256 ec847143539fc9c74d1430cb9213cb57507aa98ff3d1ddfd18bbe517d2f5403f DenseDeletionCore.lean
+$ lean -j 1 -o DenseDeletionCore.olean DenseDeletionCore.lean
+'DenseDeletionCore.telescoping_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDeletionCore.dense_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDeletionCore.window_bound_and_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose DenseDeletionCore
+replaying DenseDeletionCore
+
+SHA-256 11b03c5200866bc65e12edecb03334d8a55e0eb0b878afbf02c4d772f290447f NoncoprimeOrbitCore.lean
+$ lean -j 1 -o NoncoprimeOrbitCore.olean NoncoprimeOrbitCore.lean
+'NoncoprimeOrbitCore.orbit_partial_sum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoncoprimeOrbitCore.high_mean_orbit_has_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose NoncoprimeOrbitCore
+replaying NoncoprimeOrbitCore
+
+SHA-256 290005c6b6ce5569e7cff32a6113cfd5559a15c6e00afd00a8bf9a0292aad4ba ClusterSlopeCore.lean
+$ lean -j 1 -o ClusterSlopeCore.olean ClusterSlopeCore.lean
+'ClusterSlopeCore.unimodal_nonpositive_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterSlopeCore.increment_ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterSlopeCore.three_cluster_windows_exceed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose ClusterSlopeCore
+replaying ClusterSlopeCore
 $ lean AuditMain.lean
 'DoubleHits.RealCircle.exact_value_all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DoubleHits.RealCircle.odd_short_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -344,4 +362,12 @@ $ lean AuditMain.lean
 'DoubleHits.RealLine.volume_survives_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DoubleHits.RealLine.tripleRows_middle_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DoubleHits.RealLine.tripleRows_capacity_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS: 45 modules freshly compiled and kernel-replayed; all 57 main declarations audited.
+'DenseDeletionCore.telescoping_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDeletionCore.dense_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDeletionCore.window_bound_and_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoncoprimeOrbitCore.orbit_partial_sum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoncoprimeOrbitCore.high_mean_orbit_has_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterSlopeCore.unimodal_nonpositive_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterSlopeCore.increment_ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterSlopeCore.three_cluster_windows_exceed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 48 modules freshly compiled and kernel-replayed; all 65 main declarations audited.

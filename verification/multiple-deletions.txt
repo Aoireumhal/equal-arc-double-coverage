@@ -1,0 +1,80 @@
+n, k, s = 5 2 2 | verified order classes: 78
+0 3/5 : 1 * w + 0
+3/5 4/5 : 2 * w + -3/5
+4/5 1 : 0 * w + 1
+n, k, s = 6 2 2 | verified order classes: 290
+0 2/5 : 4/3 * w + 0
+2/5 5/12 : 3 * w + -2/3
+5/12 1/2 : 1 * w + 1/6
+1/2 2/3 : 2 * w + -1/3
+2/3 1 : 0 * w + 1
+n, k, s = 6 2 3 | verified order classes: 290
+0 3/4 : 1 * w + 0
+3/4 5/6 : 3 * w + -3/2
+5/6 1 : 0 * w + 1
+n, k, s = 7 2 2 | verified order classes: 1042
+0 9/28 : 5/3 * w + 0
+9/28 5/14 : 3 * w + -3/7
+5/14 8/21 : 1 * w + 2/7
+8/21 4/9 : 7/4 * w + 0
+4/9 10/21 : 1 * w + 1/3
+10/21 4/7 : 2 * w + -1/7
+4/7 1 : 0 * w + 1
+n, k, s = 8 2 2 | verified order classes: 3985
+0 1/4 : 2 * w + 0
+1/4 5/16 : 3 * w + -1/4
+5/16 3/8 : 1 * w + 3/8
+3/8 1/2 : 2 * w + 0
+1/2 1 : 0 * w + 1
+n, k, s = 9 2 2 | verified order classes: 15172
+0 2/9 : 5/2 * w + 0
+2/9 5/18 : 3 * w + -1/9
+5/18 8/27 : 1 * w + 4/9
+8/27 11/35 : 29/17 * w + 4/17
+11/35 17/52 : 31/23 * w + 8/23
+17/52 3/8 : 9/5 * w + 1/5
+3/8 7/18 : 1 * w + 1/2
+7/18 4/9 : 2 * w + 1/9
+4/9 1 : 0 * w + 1
+Nine arcs, [8/27, 11/35]: fixed event order, all deletion endpoints checked
+Nine arcs, [11/35, 17/52]: fixed event order, all deletion endpoints checked
+Seven-arc and four exceptional transfer margins verified
+8 arcs: 1,372 bounds and 2,613 infeasibility certificates; optimum w+3/8.
+n=7: 429 endpoint orders, 0 infeasibility certificates, bound 5/3
+n=8: 1,430 endpoint orders, 0 infeasibility certificates, bound 2
+n=9: 4,862 endpoint orders, 0 infeasibility certificates, bound 5/2
+Odd-period layouts: exact single and pair deletion checks in 126 cases
+Seven-arc profile: 1 affine endpoint cells on [8/21, 4/9]
+Seven-arc profile: 1 affine endpoint cells on [4/9, 10/21]
+r=6, t=66/25, n=29: worst loss 3946/1675 < 59/25
+r=6, t=66/25, n=58: worst loss 3946/1675 < 59/25
+r=6, t=53/20, n=29: worst loss 1569/670 < 47/20
+r=6, t=53/20, n=58: worst loss 1569/670 < 47/20
+r=6, t=8/3, n=29: worst loss 466/201 < 7/3
+r=6, t=8/3, n=58: worst loss 466/201 < 7/3
+r=17, t=261/100, n=84: worst loss 33579/14050 < 239/100
+r=8, t=21/8, n=39: worst loss 1149/484 < 19/8
+r=192, t=2601/1000, n=959: exact local geometry and loss 88207553/36768500 < 2399/1000
+r=3072, t=26001/10000, n=15359: exact local geometry and loss 226446124673/94356485000 < 23999/10000
+n=5, k=2, depth=2, width=11/15: 3,060 layouts, 1 optimal, score=13/15
+n=5, k=2, depth=2, width=12/15: 3,060 layouts, 1 optimal, score=15/15
+n=6, k=3, depth=2, width=14/18: 26,334 layouts, 3 optimal, score=16/18
+n=6, k=3, depth=2, width=15/18: 26,334 layouts, 1 optimal, score=18/18
+n=7, k=2, depth=3, width=5/7: 924 layouts, 1 optimal, score=7/7
+n=15, k=2, depth=5, width=90/195: periodic profile [0, 1, 0, 1, 0] has worst score 190/195
+n=12, k=5, depth=6, width=120/132: periodic profile [0, 1, 2, 3, 4, 5] has worst score 120/132
+n=12, k=5, depth=6, width=120/132: periodic profile [0] has worst score 126/132
+n=6, k=2, width=11/18: 26,334 layouts, 10 optimal, score=16/18
+n=8, k=2, width=7/16: 170,544 layouts, 333 optimal, score=14/16
+n=6, k=2, 27 directions at two widths: fixed slope=2, interpolated slope=2, observed slope range=2–11
+n=8, k=2, 27 directions at two widths: fixed slope=2, interpolated slope=2, observed slope range=2–10
+n=12, k=2, 27 directions at two widths: fixed slope=3, interpolated slope=2, observed slope range=2–12
+n=15, k=4, 27 directions at two widths: fixed slope=2, interpolated slope=2, observed slope range=2–15
+Hypergeometric bound: 5,984 triples, 2,683 satisfy the criterion.
+n=8, k=1, s=3, w=2/8: 3,432 layouts, 5 optimal, score=4/8.
+n=8, k=1, s=3, w=3/8: 3,432 layouts, 3 optimal, score=6/8.
+n=8, k=1, s=3, w=4/8: 3,432 layouts, 20 optimal, score=8/8.
+n=10, k=2, s=3, w=9/20: cluster=18/20, uniform=17/20.
+n=12, k=5, s=3, w=23/36: cluster=34/36, uniform=33/36.
+n=9, k=3, s=3, w=17/27: cluster=24/27, uniform=24/27.
+n=15, k=6, s=4, w=29/45: cluster=42/45, uniform=41/45.
