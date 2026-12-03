@@ -22,6 +22,7 @@ MODULES = (
     "EvenFour", "EvenMany", "SixCovered", "SixGapFamilies", "EvenOptimalLayouts",
     "NineGapSupport", "NineGapUpper", "NineGapWitness", "NineGapFixed", "NineGapValue",
     "NineExactSpan", "EndpointInterpolation", "TripleRowsInterpolation",
+    "DenseDeletionCore", "NoncoprimeOrbitCore", "ClusterSlopeCore",
 )
 MAIN = tuple("DoubleHits.RealCircle." + name for name in (
     "exact_value_all_windows", "odd_short_envelope", "odd_short_upper", "odd_short_attained",
@@ -47,6 +48,12 @@ MAIN += tuple("DoubleHits.RealCircle." + name for name in (
       "DoubleHits.NineExactSpan.plateau_max", "DoubleHits.RealLine.volume_survives_blend_common",
       "DoubleHits.RealLine.volume_survives_blend", "DoubleHits.RealLine.tripleRows_middle_attained",
       "DoubleHits.RealLine.tripleRows_capacity_max")
+MAIN += (
+    "DenseDeletionCore.telescoping_step", "DenseDeletionCore.dense_spacing",
+    "DenseDeletionCore.window_bound_and_equality", "NoncoprimeOrbitCore.orbit_partial_sum_bounds",
+    "NoncoprimeOrbitCore.high_mean_orbit_has_separation", "ClusterSlopeCore.unimodal_nonpositive_prefix",
+    "ClusterSlopeCore.increment_ratio_test", "ClusterSlopeCore.three_cluster_windows_exceed_budget",
+)
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -113,7 +120,7 @@ def main():
             run([checker, "--verbose", module], tmp, env)
 
         audit = tmp / "AuditMain.lean"
-        audit.write_text("import EvenOptimalLayouts\nimport ExamplesWide\nimport NineGapValue\nimport NineExactSpan\nimport TripleRowsInterpolation\n" + "\n".join(
+        audit.write_text("import EvenOptimalLayouts\nimport ExamplesWide\nimport NineGapValue\nimport NineExactSpan\nimport TripleRowsInterpolation\nimport DenseDeletionCore\nimport NoncoprimeOrbitCore\nimport ClusterSlopeCore\n" + "\n".join(
             "#print axioms " + theorem for theorem in MAIN) + "\n")
         result = run([lean, audit.name], tmp, env)
         for theorem in MAIN:
