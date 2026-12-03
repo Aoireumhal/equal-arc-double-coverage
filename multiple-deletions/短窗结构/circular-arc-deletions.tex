@@ -1,0 +1,206 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.9in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Robust Double Coverage by Equal Circular Arcs}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pp}[1]{[#1]_+}
+\title{Robust Double Coverage by Equal Circular Arcs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We maximize the length that remains doubly covered after two adversarial deletions from $n$ equal arcs. Exact formulas hold for all $n$ at short widths and near full coverage. Six small instances have complete rational phase diagrams. In the normalized width $t=nw$, equispacing is optimal on $[2,5/2]$ for $n\ge10$, whereas at each fixed $t\in(13/5,4)$ it is strictly suboptimal once $n$ is sufficiently large. Two explicit repeatable families establish the counterexamples. For $n\equiv1\pmod4$, the first width beyond which equispacing stays optimal is $4-4/n+O(n^{-2})$ in the normalized coordinate.
+\end{abstract}
+
+\section{Model and phase diagrams}
+On a circle of length one, assign a start to each of $n$ labeled arcs of width $w\in[0,1]$, allowing coincident starts. For deletion budget $k$ and required depth $s$, write $V_{n,k,s}(w)$ for the largest retained length guaranteed after any $k$ labels are deleted. In the main case $k=s=2$, abbreviate this optimum by $V_n(w)$. We often rescale the circle to length $n$ and the arc width to $t=nw$. A failure length $U$ in this latter scale corresponds to retained length $1-U/n$ on the unit circle.
+
+\begin{theorem}[Short and intermediate exact ranges]
+For $t\le2$ and $n\ge7$, with $r=\lfloor n/2\rfloor$,
+\[
+ V_n(w)=
+ \begin{cases}
+ (r-2)w,&n\ \text{even},\\
+ \max\{(r-2+2/r)w,(n-4)(w-1/n)\},&n\ \text{odd}.
+ \end{cases}
+\]
+The short-width coefficients for $n=4,5,6$ are $1,1,4/3$, respectively. In the odd case the two affine expressions cross at
+\[
+ w=\frac{r(2r-3)}{(2r+1)(r-2)(r+1)}.
+\]
+For $n\ge10$ and $2\le t\le5/2$, the exact value is $1-(10-3t)/n$, attained by equispacing.
+\end{theorem}
+
+The short-width proof splits into layouts with and without an uncovered gap. The former admit a linear order of intervals and the parity of that order sharpens the odd-$n$ bound. Duplicate pairs attain the even bound, while the odd construction interlaces two rows. For $n=7,8,9$, the line bounds $5/3,2,5/2$ in the scale of unit interval length have exact rational dual certificates. See the companion short-width proof and its standard-library verifier \cite{short}.
+
+For the intermediate formula, choose the first deleted label uniformly, and delete its cyclic second neighbor. At depths two and three the probabilities of failure are $4/n$ and $1/n$. At depths zero and one the point already fails, and at depths at least four it survives. For $n\ge10$ the failure probability is at least $(10-3d)/n$ at every depth $d$. The integral of $d$ on the unit circle is $t$, giving an attack with failure at least $(10-3t)/n$. Under equispacing for $2\le t\le3$, adjacent, second-neighbor and more distant deletions respectively lose $(5-t)/n$, $(10-3t)/n$ and $4(3-t)/n$. The second quantity is largest up to $t=5/2$, so the bound is exact.
+
+The following complete diagrams use strict interior pieces, with common endpoints evaluated by continuity. The general algorithm applies to every fixed $n,k,s$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+$(n,k,s)$ & Breakpoints & Successive formulas \\
+\hline
+$(5,2,2)$ & $0,3/5,4/5,1$ & $w,\ 2w-3/5,\ 1$\\
+$(6,2,2)$ & $0,2/5,5/12,1/2,2/3,1$ & $4w/3,\ 3w-2/3,\ w+1/6,\ 2w-1/3,\ 1$\\
+$(6,2,3)$ & $0,3/4,5/6,1$ & $w,\ 3w-3/2,\ 1$\\
+$(7,2,2)$ & $0,9/28,5/14,8/21,$ & $5w/3,\ 3w-3/7,\ w+2/7,\ 7w/4,$\\
+ & $4/9,10/21,4/7,1$ & $w+1/3,\ 2w-1/7,\ 1$
+\\
+$(8,2,2)$ & $0,1/4,5/16,3/8,1/2,1$ & $2w,\ 3w-1/4,\ w+3/8,\ 2w,\ 1$
+\\
+$(9,2,2)$ & $0,2/9,5/18,8/27,$ & $5w/2,\ 3w-1/9,\ w+4/9,$\\
+ & $11/35,17/52,3/8,$ & $(29w+4)/17,\ (31w+8)/23,\ (9w+1)/5,$\\
+ & $7/18,4/9,1$ & $w+1/2,\ 2w+1/9,\ 1$
+\end{tabular}
+\end{center}
+The nine-arc certificate covers 15,172 cyclic order classes. For example, on $8/27\le w\le11/35$ the optimal score is $(29w+4)/17$. Removing labels 1 and 2 in the companion explicit layout attains its worst score.
+
+To see why finite certificates suffice, order the $2n$ endpoints and fix one start at zero. The end of each arc is its start plus $w$, possibly minus one. On each order cell, every elementary interval has an affine length and a fixed set of active labels. Require a variable $z$ to be at most the sum of the retained elementary lengths for each deletion set. The order inequalities and these score inequalities define a rational polytope. Projecting to $(w,z)$ gives a piecewise affine upper boundary, and the optimum is the upper envelope over the finite cells. Endpoint ties contribute length zero to the affected segments. The optimum is continuous since changing widths or starts affects coverage only on the union of the changed arcs' symmetric differences. Thus the cell description covers the boundary configurations. The companion data verify the displayed diagrams by nonnegative rational linear combinations of the cell inequalities and matching rational layouts \cite{diagrams}.
+
+\section{A fully robust threshold and an equispacing threshold}
+The fully robust threshold for $k$ deletions and depth $s$ is $(k+s)/n$ when $k+s\le n$: full retained length requires initial depth at least $k+s$ almost everywhere, by the finiteness of the deletion family. Integration proves necessity, and equispacing proves sufficiency.
+
+\begin{theorem}[A sharp neighborhood of saturation]\label{thm:local}
+Let $b=k+2<n$, $g=\gcd(n,b)$ and $m=n/g$. If $\delta=b/n-w$ satisfies $0\le\delta\le1/(nm)$, then
+$V_{n,k,2}(w)=1-2\delta$.
+If $g=1$ and $q\in\{1,\ldots,n-1\}$ satisfies $qb\equiv b-1\pmod n$, the same formula holds also on $0\le\delta\le1/[n(q+1)]$.
+\end{theorem}
+\begin{proof}
+Use unit circumference, ordered lifts $x_{i+n}=x_i+1$, and $y_i=x_i-i/n$. Define
+\[
+ h_i=y_{i+b}-y_i,\qquad
+ e_i=\pp{\delta+h_i},\qquad I_i=(x_i+w,x_{i+b}).
+\]
+An interval with reversed endpoints is empty. Only the $b-1$ intermediate labels can cover $I_i$, so some $k$ deletions make all of it fail. Moreover, the two windows $I_i,I_{i+1}$ can be struck together by deleting the $b-2$ common intermediate labels. Thus a worst failure length $U$ satisfies $e_i\le U$, and $e_i+e_{i+1}\le U$ whenever the windows are disjoint on the circle.
+
+Equispacing gives $U=2\delta$. Indeed its low-depth windows of depth $b-1$ have length $\delta$ and strictly consecutive labels. A deletion fails such a window only if its entire set of $k$ labels is in that window's active block. The complementary block has length $n-b+1\ge2$ and must lie in the retained set of size $n-b+2$. At most one run of retained labels can contain such a block, and it contains at most two. Consecutive deletions achieve two.
+
+Consider any layout with $U\le2\delta$, so $h_i\le\delta$. The sum of $h_i$ on each step-$b$ orbit is zero, and each orbit has size $m$. Hence for $0\le p\le m$,
+\[
+ -(m-p)\delta\le y_{i+pb}-y_i\le p\delta.
+\]
+Let $d_i=x_{i+1}-x_i-h_i=1/n+y_{i+1}-y_{i+b}$. Some orbit has mean $d_i\ge1/n$, by averaging the gaps and using the zero orbit sums. Any two $d_i$ on that orbit differ by at most $m\delta$. Since a term has difference zero from itself, each term is at least $1/n-(m-1)\delta\ge\delta$. This means $x_{i+b}\le x_{i+1}+w$ there. The two windows are disjoint on the circle, since also $x_{i+b+1}\le x_i+1$. Averaging $e_i+e_{i+1}\le U$ on the orbit and using the zero sums on it and its shifted orbit gives $U\ge2\delta$.
+
+In the coprime case, $q$ steps of size $b$ connect the index $i+1$ to $i+b$ modulo $n$. Thus $y_{i+b}-y_{i+1}\le q\delta$ and $d_i\ge1/n-q\delta\ge\delta$ on the second asserted range. The same averaging proves the result.
+\end{proof}
+
+\section{Local deletion formulas}
+We now use circumference $n$, for the case of two deletions. Assume each two-step span is at most $t$, so the initial depth is at least two. Let $S_{j,i}=x_{i+j}-x_i$, and put
+\[
+ E_i=\pp{S_{3,i}-t},\qquad e_i=\pp{S_{4,i}-t}.
+\]
+Here $E_i$ is the length whose sole active labels are $i+1,i+2$. The interval defining $e_{i-1}$ includes two depth-two blocks and one depth-three block. Thus the length whose sole labels are $i,i+1,i+2$ is $F_i=e_{i-1}-E_{i-1}-E_i$. The single loss for label $i$ is $L_i=E_{i-2}+E_{i-1}$. A direct count gives
+\begin{equation}\label{eq:counts}
+ A_i=e_{i-1}+e_i-E_i,\qquad B_i=e_{i-1}+E_{i-2}+E_{i+1},
+\end{equation}
+for deletions $\{i+1,i+2\}$ and $\{i,i+2\}$, respectively. All other pairs have loss $L_i+L_j$. Hence a period with worst loss $U$ and $2\max L_i\le U$ can be repeated without increasing $U$, keeping the same length units. The formulas and a maximizing local pair are preserved.
+
+\section{Periodic counterexamples at the first transition}
+\begin{theorem}\label{thm:left}
+For every fixed $t\in(13/5,4)$, equispacing is strictly suboptimal at $w=t/n$ for all sufficiently large $n$.
+\end{theorem}
+We first prove the part $13/5<t\le8/3$. Fix $r\ge3$ and put $m=5r-1$. With each arc of width $t$ on a circle of length $m$, use the following $r$ blocks of cyclic start gaps and drop the last $d$:
+\[
+ (a,d+jh,c-jh,a,d)\qquad(0\le j\le r-1).
+\]
+Choose
+\[
+ \begin{gathered}
+ U=\frac{5r-1-(r+1-2/(r+1))t}{r-3/2+2/(r+1)},\qquad
+ h=\frac{2(t-U)}{r+1},\\
+ a=t-h-3U/4,\qquad d=3U/2-t+h,\qquad c=t-U/2 .
+ \end{gathered}
+\]
+Then $c-d=rh$, $c+d=U+h$, $a+d=3U/4$, and the total gap length is $r(t+U)-d=m$. We will use the sufficient conditions
+\begin{equation}\label{eq:conditions}
+ \begin{gathered}
+ t>U>0,\qquad 0<a\le d<1,\\
+ a+d\le t,\qquad a+c\le t,\qquad 2a\le t,\qquad U+a-d-c\ge0.
+ \end{gathered}
+\end{equation}
+In particular $U<5-t$ because $d<1$. Each two-step span is at most one of $a+d,a+c,2a,c+d$, all at most $t$. The last bound follows from $h\le t-U$.
+
+The five-step spans are normally $t+U$. A span starting at offset 2 in any block is $t+U+h$, while the offsets 0 and 3 in the last block give $t+U+a-d$. These identities follow by listing the five gaps and using $c-(r-1)h=d+h$ at the seam. Thus all four-step spans are at least $t+U+a-d-c\ge t$. Put $H_i=\pp{t-S_{3,i}}$ so that $E_i=S_{3,i}-t+H_i$. Subtracting $t$ from the three-step spans yields
+\[
+\begin{array}{c|cc}
+\text{offset}&\text{ordinary block }j&\text{last block}\\\hline
+0&U/4&U/4\\
+1&U/4&U/4\\
+2&U/4-jh&0\\
+3&-h&-h\\
+4&U/4-(r-j-1)h&\text{omitted}
+\end{array}
+\]
+Indeed the triples at offsets 0 and 1 each have sum $a+c+d$, and at offset 3 the sum is $2a+d$. The smallest of the ordinary unmarked entries is $U/4-(r-1)h=d-a$. Thus $E_i\le U/4$, giving $L_i\le U/2$. The $H_i$ terms are $h$ just at offset 3 in each block, and any four consecutive labels contain at most one such term.
+
+Equation~\eqref{eq:counts} gives the two losses in the alternative forms
+\[
+ \begin{aligned}
+ A_i&=S_{5,i-1}-t-H_i,\\
+ B_i&=A_{i-1}+A_i-t+H_{i-2}+H_{i-1}+H_i+H_{i+1}.
+ \end{aligned}
+\]
+For $A_i$, every increased five-step span has its extra $h$ canceled by $H_i$ at the following label. The decreases at the seam are nonpositive. Hence $A_i\le U$ with equality for an ordinary position. The second expression gives $B_i\le2U-t+h\le U$. All other losses are bounded by two single losses. Consequently the exact worst loss of this layout, including after repetition, is $U$.
+
+For fixed $13/5<t<45/17$ the parameters satisfy \eqref{eq:conditions} strictly for large $r$. In fact
+\[
+ U\to5-t,\quad h\to0,\quad
+ a\to(7t-15)/4,\quad d\to(15-5t)/2,\quad c\to(3t-5)/2.
+\]
+Substitution makes every margin positive. For the closed width interval $66/25\le t\le8/3$, take $r=6$. Then $U=(406-94t)/67$ and the inequalities are affine in $t$. Direct substitution at the two rational endpoints proves all of them strictly. As an example, at $t=53/20$ the $29$-arc period loses $1569/670<47/20$; any multiple of 29 inherits the same coefficient. The two proved ranges overlap.
+
+A period of $m$ arcs also gives a layout for all large $n$ at the same fixed $t$. Write $n=mk+h_0$ with $0\le h_0<m$. On the unit circle use the repeated layout with $mk$ arcs, and set their width to $t/n$. Their effective normalized width $t'=mk t/n$ tends to $t$, so the strict inequalities in \eqref{eq:conditions} persist. Add $h_0$ arcs of the same width. This can only increase the guaranteed retained length, since any attack deletes at most two of the original arcs. The normalized failure coefficient tends to $U(t)<5-t$. This includes the full tail of the subsequence $n=7k$.
+
+\section{Counterexamples up to saturation and the asymptotic onset}
+For $3\le t\le4$ the equispaced loss in circumference-$n$ units is $8-2t$. A second repeatable family has $m=2r+1$ arcs, $r\ge3$, on a circle of length $r^2$. Its cyclic gaps are
+\[
+ (r-1,0,r,0),\qquad (r-j,j)_{j=1}^{r-2},\qquad 1.
+\]
+Use width $W=2r-2+\eta$ with $|\eta|\le1$. Its exact failure in these length units is
+\begin{equation}\label{eq:twoholes}
+ U_r(W)=
+ \begin{cases}
+ 2-2\eta,&-1\le\eta\le0,\\
+ 2-\eta,&0\le\eta\le1.
+ \end{cases}
+\end{equation}
+Its maximum single loss is at most $U_r(W)/2$, so it repeats arbitrarily.
+
+For a direct verification, all two-step spans are at most $r\le W$. At $\eta=0$, three-step spans exceed $W$ by one just at indices 0 and 2. They equal $W$ just at 4 and $m-2$, and are smaller by at least one elsewhere. The four-step spans exceed $W$ by one at indices 0 and 1, by two at all other even indices, and otherwise equal $W$. These facts follow by substituting the listed gaps. Thus at $\eta=0$, $E_0=E_2=1$ and all other $E_i$ vanish. The only nonzero $F_i$ are $F_0=F_3=1$ and $F_i=2$ on odd $i$ from 5 through $m-2$.
+
+For $0\le\eta\le1$ the two depth-two blocks shrink to $1-\eta$. The two exceptional depth-three blocks stay of length 1, and the others shrink to $2-\eta$. Two distinct depth-three blocks share at most one active label, so a deletion pair fails at most one. The two exceptional blocks can be failed together with at most one depth-two block, and the other depth-three blocks cannot be failed together with any depth-two block. These comparisons prove the right branch in \eqref{eq:twoholes}, with equality by deleting two labels of a block of length $2-\eta$.
+
+For $\eta=-\epsilon$ with $0\le\epsilon\le1$, all $e_i$ increase by $\epsilon$, while only the $E_i$ at positions $P=\{0,2,4,m-2\}$ increase by $\epsilon$. All adjacent losses start at 2, and increase by at most $2\epsilon$, with equality off $P$. A second-neighbor loss increases by at most $2\epsilon$ unless both $i-2$ and $i+1$ are in $P$. This exception occurs only at $m=7$ with $i=4,6$, and at $m=9$ with $i=6$. Their initial second-neighbor losses are $1,1,0$, so the possible $3\epsilon$ increment remains within $2+2\epsilon$. The largest single loss is at most $1+\epsilon$. The only time two depth-two blocks share a label is $m=7$, for the two new blocks of length $\epsilon$, whose sum is also at most $1+\epsilon$. This proves the left branch.
+
+The central normalized width for this family is $t_r=m(2r-2)/r^2=4-2/r-2/r^2$. On the left branch the loss coefficient beats $8-2t$ by $2/r^2$. On the right it beats it by $2/r^2-(t-t_r)$. Thus for $t\ge3$ the strict counterexample covers
+\[
+ [4-4/r-3/r^2,\,4-2/r).
+\]
+The interiors of consecutive intervals overlap and cover $[3,4)$. For every fixed $t$ in this set, one can use a period with $t$ in its interior and add the remainder arcs as above. For $8/3<t<3$, use the seven-arc pattern with gaps
+\[
+ (0,1/2-5v/8,v/4,v/4,1/2-5v/8,0,3v/4),
+ \qquad v=t/7 ,
+\]
+on the unit circle. Its failure is $1-7v/4$ and its single loss is at most half as large. These follow by substituting its depth-two and depth-three interval lengths into \eqref{eq:counts}, with exact verification across the width range available in the companion data \cite{periods}. Repetition and addition give the result for all large $n$. This completes Theorem~\ref{thm:left}.
+
+Define $\tau_n$ as the infimum of the normalized widths $t$ for which equispacing stays optimal at every width in $[t,4]$. The one-period case $n=2r+1$ yields $\tau_n\ge4-4/(n-1)$. If $n\equiv1\pmod4$, Theorem~\ref{thm:local} applies with $b=4$ and $q=(n+3)/4$, giving
+\[
+ 4-\frac4{n-1}\le\tau_n\le4-\frac4{n+7},
+ \qquad n(4-\tau_n)\longrightarrow4 .
+\]
+Thus full robustness and the onset of persistent equispacing optimality are distinct thresholds. In particular there is no fixed $t_*<4$ that works for every $n$ on $[t_*,4]$.
+
+\section{Independent check within the eight-arc diagram}
+The full eight-arc diagram gives $V_8(w)=w+3/8$ throughout $5/16\le w\le3/8$. Equispacing attains this branch. An independent certificate set checks the subinterval $5/2\le t\le8/3$. Add $5/16\le w\le1/3$ to the endpoint-order polytopes and maximize $z-w$. There are 3,985 cyclic order cells. The rational certificates show that 2,613 are infeasible and that $z-w\le3/8$ on every feasible one. This checks the entire subinterval at once. The larger-$n$ problem in $(5/2,13/5]$, and the precise optimal value on the high-width counterexample families, remain open.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{short} Companion short-width proof, \emph{The Short-Width Formula for Two Deletions}, including the rational line certificates for seven, eight and nine arcs.
+\bibitem{diagrams} Companion rational order-cell certificates for the six full-width diagrams and the independent eight-arc intermediate check.
+\bibitem{periods} Companion endpoint sweeps for the seven-arc construction and the two repeatable families.
+\bibitem{patrol} J.~Czyzowicz et al., \emph{When Patrolmen Become Corrupted: Monitoring a Graph Using Faulty Mobile Robots}, Algorithmica 79 (2017), 925--940. Related full-coverage thresholds in a patrolling model.
+\bibitem{rcm} M.~Ishat-E-Rabban and P.~Tokekar, \emph{Failure-Resilient Coverage Maximization with Multiple Robots}, IEEE Robotics and Automation Letters 6 (2021), 3894--3901. Related worst-case deletion of discrete coverage trajectories.
+\end{thebibliography}
+\end{document}

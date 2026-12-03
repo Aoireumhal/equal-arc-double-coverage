@@ -1,0 +1,118 @@
+% Compile with tectonic 周期极限图.tex (or XeLaTeX).
+\documentclass[11pt]{article}
+\usepackage[paperwidth=172mm,paperheight=230mm,margin=15mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,xcolor,tikz}
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{Hiragino Sans GB}
+\setmainfont{Times New Roman}
+\definecolor{ink}{HTML}{142B34}
+\definecolor{muted}{HTML}{536A73}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{loss}{HTML}{AA4724}
+\definecolor{wash}{HTML}{FCE5D6}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{1em}
+\color{ink}
+\tikzset{label/.style={font=\sffamily\footnotesize,text=ink}, axis/.style={draw=muted,thin}, erase/.style={draw=loss,very thick}, keep/.style={draw=teal,thick}, ends/.style={circle,draw=muted,fill=muted,inner sep=1pt}}
+\newcommand{\head}[1]{{\sffamily\bfseries\LARGE\color{teal}#1\par}\smallskip}
+\newcommand{\rowhead}[1]{{\sffamily\bfseries\large #1\par}}
+\newcommand{\arcwindow}[8]{%
+\begin{tikzpicture}[x=#1cm,y=0.55cm]
+  \fill[wash] (#5,0) rectangle (#6,4.15);
+  \fill[wash] (#7,0) rectangle (#8,4.15);
+  \draw[axis] (0,0)--(#4,0);
+  \foreach \x in {0,#5,#6,#7,#8,#4}{\draw[axis] (\x,0.09)--(\x,-0.12);}
+  \node[label,below] at (0,-0.1){$0$};
+  \node[label,below left,inner sep=1.5pt] at (#5,-0.1){$#5$};
+  \node[label,below right,inner sep=1.5pt] at (#6,-0.1){$#6$};
+  \node[label,below left,inner sep=1.5pt] at (#7,-0.1){$#7$};
+  \node[label,below right,inner sep=1.5pt] at (#8,-0.1){$#8$};
+  \node[label,below right,inner sep=1.5pt] at (#4,-0.1){$#4$};
+  \draw[erase] (#2,3.7)--(#7,3.7) node[pos=.20,above,label] {弧 $1$};
+  \draw[keep] (#2,2.9)--(#7,2.9) node[pos=.20,above,label] {弧 $2$};
+  \draw[keep] (#6,2.1)--(#3,2.1) node[pos=.78,above,label] {弧 $3$};
+  \draw[erase] (#6,1.3)--(#3,1.3) node[pos=.78,above,label] {弧 $4$};
+  \node[label,above] at ({(#5+#6)/2},4.15) {$E_0$};
+  \node[label,above] at ({(#7+#8)/2},4.15) {$E_2$};
+\end{tikzpicture}}
+\begin{document}
+\head{一个周期里的两段恰双覆}
+在周长 $r^2$ 的圆上放 $m=2r+1$ 条弧。弧宽取 $W_0=2r-2$，标签从 $0$ 开始。把圆周沿 $0$ 展开，横轴保留原长度单位。恰双覆指删弧前恰有两条弧覆盖。区间端点不影响长度。
+
+\rowhead{$r=3$：周长 $9$，七条弧，弧宽 $4$}
+起点 $0,2,2,5,5,7,8$。全周期展开如下，横线仅画参与恰双覆的四条弧。
+\begin{center}
+\arcwindow{1.27}{2}{9}{9}{4}{5}{6}{7}
+\end{center}
+
+\rowhead{$r=10$：周长 $100$，二十一条弧，弧宽 $18$}
+全周期的圆弧起点以圆点表示。$9$、$19$ 各有两个重合起点。
+\begin{center}
+\begin{tikzpicture}[x=0.123cm,y=0.64cm]
+  \fill[wash] (18,-0.1) rectangle (19,0.45);
+  \fill[wash] (27,-0.1) rectangle (28,0.45);
+  \draw[axis] (0,0)--(100,0);
+  \foreach \x in {0,9,19,28,29,37,39,46,49,55,59,64,69,73,79,82,89,91,99}
+    \node[ends] at (\x,0) {};
+  \foreach \x in {9,19} \node[ends] at (\x,0.16) {};
+  \foreach \x in {0,50,100} {\draw[axis] (\x,0.10)--(\x,-0.12); \node[label,below] at (\x,-0.1){$\x$};}
+  \draw[teal] (0,-0.64)--(38,-0.64);
+  \node[label,below] at (19,-0.67){下图放大 $[0,38]$};
+\end{tikzpicture}
+
+\arcwindow{0.325}{9}{37}{38}{18}{19}{27}{28}
+\end{center}
+两图的阴影分别为 $E_0=(x_0+W_0,x_3)$ 和 $E_2=(x_2+W_0,x_5)$。删去橙线所示的弧 $1$ 与 $4$，两处各损失 $1$，且无恰三覆区同时含这两个标签。总失败长度 $2$，达到最坏值 $U$。
+
+\newpage
+\head{两种逼近满覆盖阈值的方式}
+在单位圆上，令 $t=nw$。横轴均为归一化宽度 $t$。在 $t=4$ 时，等距布局任删两弧后仍可取得满覆盖。
+
+\rowhead{先固定宽度 $t$，再增加条数 $n$}
+对每个固定的 $8/3<t<4$，当 $n$ 足够大时，存在严格优于等距的布局。所需的条数门槛依赖于 $t$。
+\begin{center}
+\begin{tikzpicture}[x=8.7cm,y=0.72cm]
+  \draw[axis] (2.62,0)--(4.03,0);
+  \draw[erase] (8/3,1.55)--(4,1.55);
+  \foreach \x in {8/3,4} \draw[loss,fill=white] (\x,1.55) circle[radius=2.2pt];
+  \node[label,above] at (3.33,1.65){各固定宽度最终严格次优};
+  \draw[keep] (3,0.55)--(10/3,0.55);
+  \draw[teal,fill=teal] (3,0.55) circle[radius=1.7pt];
+  \draw[teal,fill=white] (10/3,0.55) circle[radius=1.8pt];
+  \node[label,above] at (3.165,0.59){$r=3$};
+  \draw[keep] (3.57,0.55)--(3.8,0.55);
+  \draw[teal,fill=teal] (3.57,0.55) circle[radius=1.7pt];
+  \draw[teal,fill=white] (3.8,0.55) circle[radius=1.8pt];
+  \node[label,above] at (3.685,0.59){$r=10$};
+  \foreach \x/\l in {2.666667/{8/3},3/3,3.333333/{10/3},3.57/3.57,3.8/3.8,4/4}{
+      \draw[axis] (\x,0.08)--(\x,-0.08); \node[label,below] at (\x,-0.07){$\l$};}
+\end{tikzpicture}
+\end{center}
+绿线是两种周期在 $t\ge3$ 内各自覆盖的严格反例区间。周期 $r$ 的右端是 $4-2/r$。遍历周期可覆盖 $[3,4)$，其左侧由七点构造补齐。反例可以从周期的整数倍条数转移到该固定 $t$ 下的所有充分大条数。
+
+\rowhead{先固定条数 $n$，再向 $4$ 增加宽度}
+令 $\tau_n$ 为从该宽度到 $4$ 等距始终最优的最早起点。当 $n\ge9$ 且 $n\equiv1\pmod4$ 时，
+\[
+4-\frac4{n-1}\ \le\ \tau_n\ \le\ 4-\frac4{n+7},
+\qquad n(4-\tau_n)\longrightarrow4.
+\]
+\begin{center}
+\begin{tikzpicture}[x=25cm,y=0.77cm]
+  \draw[axis] (3.53,0)--(4.027,0);
+  \fill[wash] (3.8,0.30) rectangle (27/7,1.55);
+  \draw[erase] (3.57,0.62)--(3.8,0.62);
+  \draw[loss,fill=loss] (3.57,0.62) circle[radius=1.9pt];
+  \draw[loss,fill=white] (3.8,0.62) circle[radius=2pt];
+  \draw[keep] (27/7,0.62)--(4,0.62);
+  \foreach \x in {27/7,4} \draw[teal,fill=teal] (\x,0.62) circle[radius=2pt];
+  \node[label,above] at (3.686,0.78){周期反例};
+  \node[label,above] at (3.925,0.78){等距已证最优};
+  \node[label,above] at ({(3.8+27/7)/2},1.56){$\tau_{21}$ 的夹界};
+  \foreach \x/\l in {3.57/3.57,3.8/3.8,3.857143/{27/7},4/4}{
+      \draw[axis] (\x,0.08)--(\x,-0.08); \node[label,below] at (\x,-0.08){$\l$};}
+  \node[label,anchor=west] at (3.53,1.65){$n=21$};
+\end{tikzpicture}
+\end{center}
+以 $n=21$ 为例，$r=10$ 在 $t=3.78$ 的失败系数为 $21/50$，等距为 $11/25$。图中阴影表示 $\tau_{21}$ 的夹界，较浅的间隔内只标出已知上下界。
+\end{document}
