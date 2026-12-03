@@ -1,0 +1,14 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA-256 290005c6b6ce5569e7cff32a6113cfd5559a15c6e00afd00a8bf9a0292aad4ba ClusterSlopeCore.lean
+'ClusterSlopeCore.unimodal_nonpositive_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterSlopeCore.increment_ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterSlopeCore.three_cluster_windows_exceed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClusterSlopeCore
+Hypergeometric bound: 5,984 triples, 2,683 satisfy the criterion.
+n=8, k=1, s=3, w=2/8: 3,432 layouts, 5 optimal, score=4/8.
+n=8, k=1, s=3, w=3/8: 3,432 layouts, 3 optimal, score=6/8.
+n=8, k=1, s=3, w=4/8: 3,432 layouts, 20 optimal, score=8/8.
+n=10, k=2, s=3, w=9/20: cluster=18/20, uniform=17/20.
+n=12, k=5, s=3, w=23/36: cluster=34/36, uniform=33/36.
+n=9, k=3, s=3, w=17/27: cluster=24/27, uniform=24/27.
+n=15, k=6, s=4, w=29/45: cluster=42/45, uniform=41/45.
