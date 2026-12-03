@@ -1,0 +1,11 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA-256 11b03c5200866bc65e12edecb03334d8a55e0eb0b878afbf02c4d772f290447f NoncoprimeOrbitCore.lean
+'NoncoprimeOrbitCore.orbit_partial_sum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoncoprimeOrbitCore.high_mean_orbit_has_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NoncoprimeOrbitCore
+n=6, k=2, width=11/18: 26,334 layouts, 10 optimal, score=16/18
+n=8, k=2, width=7/16: 170,544 layouts, 333 optimal, score=14/16
+n=6, k=2, 27 directions at two widths: fixed slope=2, interpolated slope=2, observed slope range=2–11
+n=8, k=2, 27 directions at two widths: fixed slope=2, interpolated slope=2, observed slope range=2–10
+n=12, k=2, 27 directions at two widths: fixed slope=3, interpolated slope=2, observed slope range=2–12
+n=15, k=4, 27 directions at two widths: fixed slope=2, interpolated slope=2, observed slope range=2–15

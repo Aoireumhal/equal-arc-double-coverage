@@ -1,0 +1,14 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA-256 ec847143539fc9c74d1430cb9213cb57507aa98ff3d1ddfd18bbe517d2f5403f DenseDeletionCore.lean
+'DenseDeletionCore.telescoping_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDeletionCore.dense_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDeletionCore.window_bound_and_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DenseDeletionCore
+n=5, k=2, depth=2, width=11/15: 3,060 layouts, 1 optimal, score=13/15
+n=5, k=2, depth=2, width=12/15: 3,060 layouts, 1 optimal, score=15/15
+n=6, k=3, depth=2, width=14/18: 26,334 layouts, 3 optimal, score=16/18
+n=6, k=3, depth=2, width=15/18: 26,334 layouts, 1 optimal, score=18/18
+n=7, k=2, depth=3, width=5/7: 924 layouts, 1 optimal, score=7/7
+n=15, k=2, depth=5, width=90/195: periodic profile [0, 1, 0, 1, 0] has worst score 190/195
+n=12, k=5, depth=6, width=120/132: periodic profile [0, 1, 2, 3, 4, 5] has worst score 120/132
+n=12, k=5, depth=6, width=120/132: periodic profile [0] has worst score 126/132
